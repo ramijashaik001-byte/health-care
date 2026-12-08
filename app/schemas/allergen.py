@@ -8,9 +8,9 @@ from typing import Optional, List, Any
 from pydantic import BaseModel, Field, EmailStr, field_validator, ConfigDict
 
 class AllergenBase(BaseModel):
-    patient_id: Optional[int] = Field(..., description='The patient_id field of Allergen')
-    substance: Optional[str] = Field(..., description='The substance field of Allergen')
-    severity: Optional[str] = Field(..., description='The severity field of Allergen')
+    patient_id: Optional[int] = Field(None, description='The patient_id field of Allergen')
+    substance: Optional[str] = Field(None, description='The substance field of Allergen')
+    severity: Optional[str] = Field(None, description='The severity field of Allergen')
     reaction_type: Optional[str] = Field(None, description='The reaction_type field of Allergen')
     first_observed: Optional[date] = Field(None, description='The first_observed field of Allergen')
 
