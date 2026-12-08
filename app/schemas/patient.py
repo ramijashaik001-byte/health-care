@@ -8,12 +8,12 @@ from typing import Optional, List, Any
 from pydantic import BaseModel, Field, EmailStr, field_validator, ConfigDict
 
 class PatientBase(BaseModel):
-    first_name: Optional[str] = Field(..., description='The first_name field of Patient')
-    last_name: Optional[str] = Field(..., description='The last_name field of Patient')
-    email: Optional[str] = Field(..., description='The email field of Patient')
+    first_name: Optional[str] = Field(None, description='The first_name field of Patient')
+    last_name: Optional[str] = Field(None, description='The last_name field of Patient')
+    email: Optional[str] = Field(None, description='The email field of Patient')
     phone: Optional[str] = Field(None, description='The phone field of Patient')
-    date_of_birth: Optional[date] = Field(..., description='The date_of_birth field of Patient')
-    gender: Optional[str] = Field(..., description='The gender field of Patient')
+    date_of_birth: Optional[date] = Field(None, description='The date_of_birth field of Patient')
+    gender: Optional[str] = Field(None, description='The gender field of Patient')
     address: Optional[str] = Field(None, description='The address field of Patient')
     emergency_contact_name: Optional[str] = Field(None, description='The emergency_contact_name field of Patient')
     emergency_contact_phone: Optional[str] = Field(None, description='The emergency_contact_phone field of Patient')
