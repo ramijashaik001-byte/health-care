@@ -5,7 +5,7 @@ This file sets up configurations using Pydantic BaseSettings, which integrates w
 """
 import os
 from typing import List, Optional
-from pydantic_settings import BaseSettings
+from pydantic_settings import BaseSettings, SettingsConfigDict
 
 class Settings(BaseSettings):
     PROJECT_NAME: str = "CareFlow Healthcare System"
@@ -23,7 +23,6 @@ class Settings(BaseSettings):
     DB_TIMEOUT_SECONDS: int = 30
     LOG_LEVEL: str = "INFO"
     
-    class Config:
-        case_sensitive = True
+    model_config = SettingsConfigDict(case_sensitive=True, extra="ignore")
 
 settings = Settings()
