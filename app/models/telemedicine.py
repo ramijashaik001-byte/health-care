@@ -12,7 +12,7 @@ class TelemedicineModel(Base):
     __tablename__ = "telemedicines"
 
     id = Column(Integer, primary_key=True, index=True)
-    appointment_id = Column(Integer, ForeignKey('appointments.id'), nullable=False, unique=True)
+    appointment_id = Column(Integer, ForeignKey('appointments.id'), nullable=False)
     meeting_link = Column(String(500), nullable=False)
     token = Column(String(255), nullable=True)
     duration_minutes = Column(Integer, nullable=True, default=0)
