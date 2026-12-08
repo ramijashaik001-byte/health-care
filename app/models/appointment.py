@@ -22,8 +22,8 @@ class AppointmentModel(Base):
     room_number = Column(String(20), nullable=True)
 
     # Database Relationships
-    patient = relationship('PatientModel')
-    doctor = relationship('DoctorModel')
+    patient = relationship('PatientModel', overlaps="appointments")
+    doctor = relationship('DoctorModel', overlaps="appointments")
 
     # Metadata fields
     created_at = Column(DateTime, default=datetime.datetime.utcnow, nullable=False)

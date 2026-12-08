@@ -8,10 +8,10 @@ from typing import Optional, List, Any
 from pydantic import BaseModel, Field, EmailStr, field_validator, ConfigDict
 
 class AppointmentBase(BaseModel):
-    patient_id: Optional[int] = Field(..., description='The patient_id field of Appointment')
-    doctor_id: Optional[int] = Field(..., description='The doctor_id field of Appointment')
-    appointment_datetime: Optional[datetime] = Field(..., description='The appointment_datetime field of Appointment')
-    status: Optional[str] = Field(..., description='The status field of Appointment')
+    patient_id: Optional[int] = Field(None, description='The patient_id field of Appointment')
+    doctor_id: Optional[int] = Field(None, description='The doctor_id field of Appointment')
+    appointment_datetime: Optional[datetime] = Field(None, description='The appointment_datetime field of Appointment')
+    status: Optional[str] = Field(None, description='The status field of Appointment')
     reason: Optional[str] = Field(None, description='The reason field of Appointment')
     notes: Optional[str] = Field(None, description='The notes field of Appointment')
     is_telehealth: Optional[bool] = Field(None, description='The is_telehealth field of Appointment')
