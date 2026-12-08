@@ -9,10 +9,10 @@ from pydantic import BaseModel, Field, EmailStr, field_validator, ConfigDict
 
 class EmergencyBase(BaseModel):
     patient_id: Optional[int] = Field(None, description='The patient_id field of Emergency')
-    incident_description: Optional[str] = Field(..., description='The incident_description field of Emergency')
-    location: Optional[str] = Field(..., description='The location field of Emergency')
-    dispatch_time: Optional[datetime] = Field(..., description='The dispatch_time field of Emergency')
-    triage_level: Optional[int] = Field(..., description='The triage_level field of Emergency')
+    incident_description: Optional[str] = Field(None, description='The incident_description field of Emergency')
+    location: Optional[str] = Field(None, description='The location field of Emergency')
+    dispatch_time: Optional[datetime] = Field(None, description='The dispatch_time field of Emergency')
+    triage_level: Optional[int] = Field(None, description='The triage_level field of Emergency')
     ambulance_unit: Optional[str] = Field(None, description='The ambulance_unit field of Emergency')
     resolved_at: Optional[datetime] = Field(None, description='The resolved_at field of Emergency')
 
