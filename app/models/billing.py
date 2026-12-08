@@ -24,7 +24,7 @@ class BillingModel(Base):
     payment_date = Column(Date, nullable=True)
 
     # Database Relationships
-    patient = relationship('PatientModel')
+    patient = relationship('PatientModel', overlaps="billings")
 
     # Metadata fields
     created_at = Column(DateTime, default=datetime.datetime.utcnow, nullable=False)
