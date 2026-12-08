@@ -8,11 +8,11 @@ from typing import Optional, List, Any
 from pydantic import BaseModel, Field, EmailStr, field_validator, ConfigDict
 
 class WardBase(BaseModel):
-    ward_name: Optional[str] = Field(..., description='The ward_name field of Ward')
-    ward_type: Optional[str] = Field(..., description='The ward_type field of Ward')
-    total_beds: Optional[int] = Field(..., description='The total_beds field of Ward')
+    ward_name: Optional[str] = Field(None, description='The ward_name field of Ward')
+    ward_type: Optional[str] = Field(None, description='The ward_type field of Ward')
+    total_beds: Optional[int] = Field(None, description='The total_beds field of Ward')
     occupied_beds: Optional[int] = Field(None, description='The occupied_beds field of Ward')
-    charge_per_day: Optional[float] = Field(..., description='The charge_per_day field of Ward')
+    charge_per_day: Optional[float] = Field(None, description='The charge_per_day field of Ward')
     floor_number: Optional[int] = Field(None, description='The floor_number field of Ward')
 
     @field_validator("ward_name")
