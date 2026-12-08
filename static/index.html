@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareFlow — Enterprise Healthcare Management System</title>
+    <link rel="icon" type="image/png" href="/static/favicon.png" />
+    <style>
+        :root {
+            --primary: #0284c7;
+            --primary-dark: #0369a1;
+            --primary-light: #e0f2fe;
+            --secondary: #0f172a;
+            --sidebar-bg: #1e293b;
+            --sidebar-hover: #334155;
+            --bg-light: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #334155;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --font-stack: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: var(--font-stack); }
+        body { background-color: var(--bg-light); color: var(--text-main); display: flex; height: 100vh; overflow: hidden; }
+
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            background-color: var(--sidebar-bg);
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+        }
+        .sidebar-brand {
+            padding: 18px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .brand-icon {
+            font-size: 22px;
+            background: rgba(255,255,255,0.12);
+            padding: 6px 10px;
+            border-radius: 8px;
+        }
+        .brand-text h2 { font-size: 17px; font-weight: 700; }
+        .brand-text p { font-size: 11px; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.05em; }
+
+        .nav-category {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #64748b;
+            padding: 12px 18px 4px 18px;
+            font-weight: 700;
+        }
+
+        .nav-menu { list-style: none; padding: 6px 10px 20px 10px; flex: 1; overflow-y: auto; }
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 14px;
+            margin-bottom: 2px;
+            color: #cbd5e1;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.15s ease;
+        }
+        .nav-item:hover { background-color: var(--sidebar-hover); color: #ffffff; }
+        .nav-item.active { background-color: var(--primary); color: #ffffff; font-weight: 600; }
+        .nav-item span.icon { font-size: 16px; width: 20px; text-align: center; }
+
+        .sidebar-footer {
+            padding: 14px 18px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 11px;
+            color: #94a3b8;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            background-color: var(--success);
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 6px var(--success);
+        }
+
+        /* Main Workspace */
+        .main-wrapper {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* Top Header */
+        .topbar {
+            height: 60px;
+            background: #ffffff;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 28px;
+            flex-shrink: 0;
+        }
+        .page-title h1 { font-size: 18px; font-weight: 700; color: var(--secondary); display: flex; align-items: center; gap: 8px; }
+        .topbar-actions { display: flex; gap: 10px; align-items: center; }
+        .btn {
+            padding: 7px 14px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.15s ease;
+            text-decoration: none;
+        }
+        .btn-primary { background-color: var(--primary); color: #ffffff; }
+        .btn-primary:hover { background-color: var(--primary-dark); }
+        .btn-secondary { background-color: #f1f5f9; color: var(--text-main); border: 1px solid var(--border-color); }
+        .btn-secondary:hover { background-color: #e2e8f0; }
+        .btn-danger { background-color: #fee2e2; color: var(--danger); border: 1px solid #fecaca; }
+        .btn-danger:hover { background-color: var(--danger); color: #ffffff; }
+        .btn-success { background-color: #dcfce7; color: var(--success); border: 1px solid #bbf7d0; }
+        .btn-success:hover { background-color: var(--success); color: #ffffff; }
+        .btn-sm { padding: 4px 10px; font-size: 12px; border-radius: 4px; }
+
+        /* Quick Action Bar on Dashboard */
+        .quick-actions {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+        .quick-btn {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+            transition: all 0.15s ease;
+        }
+        .quick-btn:hover { background: #f8fafc; border-color: var(--primary); color: var(--primary); transform: translateY(-1px); }
+
+        /* Content Area */
+        .content-area {
+            flex: 1;
+            overflow-y: auto;
+            padding: 24px 28px;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 18px;
+            margin-bottom: 24px;
+        }
+        .stat-card {
+            background: var(--card-bg);
+            padding: 18px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .stat-info h3 { font-size: 24px; font-weight: 700; color: var(--secondary); margin-bottom: 2px; }
+        .stat-info p { font-size: 12px; color: var(--text-muted); font-weight: 500; }
+        .stat-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        /* Card Container */
+        .card {
+            background: var(--card-bg);
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        .card-header {
+            padding: 14px 18px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #fafbfc;
+        }
+        .card-header h2 { font-size: 15px; font-weight: 700; color: var(--secondary); }
+        .card-body { padding: 18px; }
+
+        /* Search & Filter Bar */
+        .filter-bar {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 16px;
+            align-items: center;
+        }
+        .search-input {
+            flex: 1;
+            padding: 8px 14px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 13px;
+            outline: none;
+        }
+        .search-input:focus { border-color: var(--primary); box-shadow: 0 0 0 2px var(--primary-light); }
+        .select-input {
+            padding: 8px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 13px;
+            background: #ffffff;
+            outline: none;
+        }
+
+        /* Tables */
+        .table-responsive { width: 100%; overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; text-align: left; font-size: 13px; }
+        th { background: #f8fafc; padding: 10px 14px; font-weight: 600; color: var(--text-muted); border-bottom: 1px solid var(--border-color); text-transform: uppercase; font-size: 11px; letter-spacing: 0.05em; }
+        td { padding: 12px 14px; border-bottom: 1px solid var(--border-color); color: var(--text-main); vertical-align: middle; }
+        tr:hover td { background-color: #f8fafc; }
+
+        /* Highlighted New Row */
+        .row-highlight {
+            background-color: #ecfdf5 !important;
+            animation: highlightGlow 3s ease-out;
+        }
+        @keyframes highlightGlow {
+            0% { background-color: #bbf7d0; }
+            100% { background-color: #ecfdf5; }
+        }
+
+        /* Badges */
+        .badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: capitalize;
+        }
+        .badge-success { background: #dcfce7; color: #15803d; }
+        .badge-warning { background: #fef3c7; color: #b45309; }
+        .badge-danger { background: #fee2e2; color: #b91c1c; }
+        .badge-info { background: #e0f2fe; color: #0369a1; }
+        .badge-new { background: #ede9fe; color: #7c3aed; }
+
+        /* Pagination Bar */
+        .pagination-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 14px;
+            margin-top: 10px;
+            border-top: 1px solid var(--border-color);
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+        .pagination-controls { display: flex; gap: 6px; align-items: center; }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(15, 23, 42, 0.6);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        .modal {
+            background: #ffffff;
+            border-radius: 10px;
+            width: 540px;
+            max-width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        .modal-header {
+            padding: 14px 18px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .modal-header h3 { font-size: 15px; font-weight: 700; }
+        .modal-close { cursor: pointer; font-size: 20px; color: var(--text-muted); border: none; background: none; }
+        .modal-body { padding: 18px; }
+        .modal-footer {
+            padding: 12px 18px;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            background: #f8fafc;
+        }
+
+        .form-group { margin-bottom: 12px; }
+        .form-group label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px; color: var(--text-main); }
+        .form-control {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 13px;
+            outline: none;
+        }
+        .form-control:focus { border-color: var(--primary); }
+        .form-row { display: flex; gap: 10px; }
+        .form-row .form-group { flex: 1; }
+
+        /* Rotating animation for refresh */
+        .rotating {
+            animation: spin 0.6s linear infinite;
+        }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        /* Toast Notifications */
+        .toast-container {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            z-index: 9999;
+        }
+        .toast {
+            background: #ffffff;
+            border-left: 4px solid var(--primary);
+            padding: 12px 16px;
+            border-radius: 6px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 260px;
+        }
+        .toast-success { border-left-color: var(--success); }
+        .toast-danger { border-left-color: var(--danger); }
+        .toast-warning { border-left-color: var(--warning); }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <span class="brand-icon">🏥</span>
+            <div class="brand-text">
+                <h2>CareFlow</h2>
+                <p>Healthcare System</p>
+            </div>
+        </div>
+
+        <ul class="nav-menu">
+            <div class="nav-category">Main Overview</div>
+            <li class="nav-item active" onclick="switchTab('dashboard')"><span class="icon">📊</span> Hospital Dashboard</li>
+
+            <div class="nav-category">Clinical & Care</div>
+            <li class="nav-item" onclick="switchTab('patient')"><span class="icon">👤</span> Patient Directory</li>
+            <li class="nav-item" onclick="switchTab('doctor')"><span class="icon">🩺</span> Medical Staff & Doctors</li>
+            <li class="nav-item" onclick="switchTab('appointment')"><span class="icon">📅</span> Appointments</li>
+            <li class="nav-item" onclick="switchTab('ehr')"><span class="icon">📁</span> Health Records (EHR)</li>
+            <li class="nav-item" onclick="switchTab('clinical_note')"><span class="icon">📝</span> Clinical Notes (SOAP)</li>
+            <li class="nav-item" onclick="switchTab('laboratory')"><span class="icon">🔬</span> Laboratory & Tests</li>
+            <li class="nav-item" onclick="switchTab('prescription')"><span class="icon">💊</span> Prescriptions</li>
+            <li class="nav-item" onclick="switchTab('vitals')"><span class="icon">🫀</span> Patient Vitals Logs</li>
+            <li class="nav-item" onclick="switchTab('procedure')"><span class="icon">🩹</span> Surgical Procedures</li>
+            <li class="nav-item" onclick="switchTab('allergen')"><span class="icon">⚠️</span> Allergies & Reactions</li>
+            <li class="nav-item" onclick="switchTab('immunization')"><span class="icon">💉</span> Immunization History</li>
+
+            <div class="nav-category">Operations & Facility</div>
+            <li class="nav-item" onclick="switchTab('pharmacy')"><span class="icon">🏪</span> Pharmacy Inventory</li>
+            <li class="nav-item" onclick="switchTab('ward')"><span class="icon">🛏️</span> Wards & Bed Capacity</li>
+            <li class="nav-item" onclick="switchTab('emergency')"><span class="icon">🚨</span> Emergency Triage</li>
+            <li class="nav-item" onclick="switchTab('nutrition')"><span class="icon">🍎</span> Dietary & Nutrition</li>
+            <li class="nav-item" onclick="switchTab('telemedicine')"><span class="icon">💻</span> Telemedicine Rooms</li>
+
+            <div class="nav-category">Financials & Admin</div>
+            <li class="nav-item" onclick="switchTab('billing')"><span class="icon">💳</span> Billings & Invoices</li>
+            <li class="nav-item" onclick="switchTab('insurance')"><span class="icon">🛡️</span> Health Insurance</li>
+            <li class="nav-item" onclick="switchTab('analytics')"><span class="icon">📈</span> Hospital Analytics</li>
+            <li class="nav-item" onclick="switchTab('notification')"><span class="icon">🔔</span> Alerts & Broadcasts</li>
+            <li class="nav-item" onclick="switchTab('audit_log')"><span class="icon">📜</span> Security Audit Trails</li>
+            <li class="nav-item" onclick="switchTab('patient_portal')"><span class="icon">🌐</span> Patient Portal Accounts</li>
+            <li class="nav-item" onclick="switchTab('security')"><span class="icon">🔒</span> RBAC & Access Control</li>
+        </ul>
+
+        <div class="sidebar-footer">
+            <span><span class="status-dot"></span> System Live & Operational</span>
+            <span>v1.0.0</span>
+        </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-wrapper">
+        <!-- Topbar -->
+        <header class="topbar">
+            <div class="page-title">
+                <h1 id="page-heading"><span>📊</span> Hospital Overview Dashboard</h1>
+            </div>
+            <div class="topbar-actions">
+                <button class="btn btn-secondary" id="refresh-btn" onclick="triggerRefresh()">
+                    <span id="refresh-icon">🔄</span> Refresh
+                </button>
+                <button id="primary-add-btn" class="btn btn-primary" onclick="openCreateModal()">
+                    <span>➕</span> Add Record
+                </button>
+            </div>
+        </header>
+
+        <!-- Dynamic Content Body -->
+        <main class="content-area">
+            
+            <!-- Dashboard View -->
+            <div id="view-dashboard" class="domain-view">
+                
+                <!-- Quick Launch Action Bar -->
+                <div class="quick-actions">
+                    <button class="quick-btn" onclick="switchTabAndCreate('patient')"><span>👤</span> Add New Patient</button>
+                    <button class="quick-btn" onclick="switchTabAndCreate('doctor')"><span>🩺</span> Register Doctor</button>
+                    <button class="quick-btn" onclick="switchTabAndCreate('appointment')"><span>📅</span> Book Appointment</button>
+                    <button class="quick-btn" onclick="switchTabAndCreate('pharmacy')"><span>💊</span> Add Pharmacy Drug</button>
+                    <button class="quick-btn" onclick="switchTabAndCreate('billing')"><span>💳</span> Create Invoice</button>
+                    <button class="quick-btn" onclick="switchTabAndCreate('emergency')"><span>🚨</span> Log Emergency</button>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-info"><h3 id="stat-patients">200</h3><p>Total Registered Patients</p></div>
+                        <div class="stat-icon" style="background: #e0f2fe; color: #0284c7;">👤</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-info"><h3 id="stat-doctors">31</h3><p>Active Medical Doctors</p></div>
+                        <div class="stat-icon" style="background: #dcfce7; color: #16a34a;">🩺</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-info"><h3 id="stat-appointments">401</h3><p>Scheduled Appointments</p></div>
+                        <div class="stat-icon" style="background: #fef3c7; color: #d97706;">📅</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-info"><h3 id="stat-wards">6 Wards</h3><p>Hospital Bed Occupancy ~78%</p></div>
+                        <div class="stat-icon" style="background: #f3e8ff; color: #9333ea;">🛏️</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Recent Clinical Consultations & Patient Checkups</h2>
+                        <button class="btn btn-primary btn-sm" onclick="switchTabAndCreate('appointment')">➕ Book Appointment</button>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table id="dashboard-recent-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Patient ID</th>
+                                        <th>Doctor ID</th>
+                                        <th>Date & Time</th>
+                                        <th>Care Type</th>
+                                        <th>Room</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Generic Domain Table View -->
+            <div id="view-generic-table" class="domain-view" style="display: none;">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 id="table-card-title">Domain Records</h2>
+                        <div style="display: flex; gap: 10px; align-items: center;">
+                            <span id="record-count-badge" class="badge badge-info">0 records</span>
+                            <button class="btn btn-primary btn-sm" onclick="openCreateModal()">➕ Add Record</button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="filter-bar">
+                            <input type="text" id="generic-search" class="search-input" placeholder="Search records in real-time..." oninput="handleSearchFilter()">
+                            <select id="sort-order-select" class="select-input" onchange="handleSortChange()">
+                                <option value="desc" selected>⬇️ Newest First (ID Descending)</option>
+                                <option value="asc">⬆️ Oldest First (ID Ascending)</option>
+                            </select>
+                        </div>
+                        <div class="table-responsive">
+                            <table id="generic-data-table">
+                                <thead id="generic-table-head"></thead>
+                                <tbody id="generic-table-body"></tbody>
+                            </table>
+                        </div>
+                        <!-- Pagination Controls -->
+                        <div class="pagination-bar">
+                            <span id="pagination-info">Showing records</span>
+                            <div class="pagination-controls">
+                                <button class="btn btn-secondary btn-sm" id="btn-prev" onclick="prevPage()">⏮ Previous</button>
+                                <span id="current-page-display" style="font-weight: 600; padding: 0 6px;">Page 1</span>
+                                <button class="btn btn-secondary btn-sm" id="btn-next" onclick="nextPage()">Next ⏭</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Generic Entity Modal (Add & Edit for ALL 23 domains) -->
+    <div class="modal-overlay" id="crud-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="crud-modal-title">Register New Record</h3>
+                <button class="modal-close" onclick="closeCrudModal()">&times;</button>
+            </div>
+            <form id="crud-form" onsubmit="handleFormSubmit(event)">
+                <input type="hidden" id="form-entity-id" value="">
+                <div class="modal-body" id="crud-modal-fields"></div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeCrudModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="modal-save-btn">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation In-App Modal -->
+    <div class="modal-overlay" id="delete-confirm-modal">
+        <div class="modal" style="width: 400px;">
+            <div class="modal-header" style="background: #fff1f2;">
+                <h3 style="color: var(--danger);">⚠️ Confirm Record Deletion</h3>
+                <button class="modal-close" onclick="closeDeleteModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="delete-modal-text">Are you sure you want to permanently delete this record from the database? This action cannot be undone.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" onclick="closeDeleteModal()">Cancel</button>
+                <button type="button" class="btn btn-danger" id="confirm-delete-btn" onclick="executeDeleteRecord()">Yes, Delete Record</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications Container -->
+    <div class="toast-container" id="toasts"></div>
+
+    <script>
+        let currentDomain = 'dashboard';
+        let rawDomainData = [];
+        let newlyAddedId = null;
+        let pendingDeleteId = null;
+        let currentOffset = 0;
+        const pageSize = 50;
+        let totalRecordsCount = 0;
+        let sortDirection = 'desc';
+
+        const domainMeta = {
+            dashboard: { title: '📊 Hospital Overview Dashboard', isDashboard: true },
+            patient: {
+                title: '👤 Patient Directory & Records',
+                endpoint: '/api/v1/patient/',
+                columns: ['id', 'first_name', 'last_name', 'email', 'phone', 'gender', 'blood_group'],
+                headers: ['ID', 'First Name', 'Last Name', 'Email', 'Phone', 'Gender', 'Blood Group'],
+                fields: [
+                    { name: 'first_name', label: 'First Name', type: 'text', required: true, default: 'Alex' },
+                    { name: 'last_name', label: 'Last Name', type: 'text', required: true, default: 'Morgan' },
+                    { name: 'email', label: 'Email Address', type: 'email', required: true, default: 'alex.morgan@careflow.com' },
+                    { name: 'phone', label: 'Phone Number', type: 'text', default: '555-010-888' },
+                    { name: 'date_of_birth', label: 'Date of Birth', type: 'date', required: true, default: '1992-04-12' },
+                    { name: 'gender', label: 'Gender', type: 'select', options: ['Female', 'Male', 'Other'], required: true },
+                    { name: 'blood_group', label: 'Blood Group', type: 'select', options: ['O+', 'A+', 'B+', 'AB+', 'O-', 'A-', 'B-', 'AB-'] },
+                    { name: 'address', label: 'Address', type: 'text', default: '452 Healthcare Way' }
+                ]
+            },
+            doctor: {
+                title: '🩺 Medical Staff & Doctors',
+                endpoint: '/api/v1/doctor/',
+                columns: ['id', 'first_name', 'last_name', 'specialty', 'license_number', 'years_of_experience', 'consultation_fee'],
+                headers: ['ID', 'First Name', 'Last Name', 'Specialty', 'License #', 'Experience (Yrs)', 'Fee ($)'],
+                fields: [
+                    { name: 'first_name', label: 'First Name', type: 'text', required: true, default: 'Jonathan' },
+                    { name: 'last_name', label: 'Last Name', type: 'text', required: true, default: 'Hayes' },
+                    { name: 'email', label: 'Email Address', type: 'email', required: true, default: 'dr.hayes@careflow.com' },
+                    { name: 'phone', label: 'Phone Number', type: 'text', default: '555-020-777' },
+                    { name: 'specialty', label: 'Medical Specialty', type: 'select', options: ['Cardiology', 'Neurology', 'Pediatrics', 'Internal Medicine', 'Oncology', 'Orthopedics', 'Dermatology'], required: true },
+                    { name: 'license_number', label: 'Medical License #', type: 'text', required: true, default: 'LIC-MD-88219' },
+                    { name: 'years_of_experience', label: 'Years of Experience', type: 'number', default: 8 },
+                    { name: 'consultation_fee', label: 'Consultation Fee ($)', type: 'number', step: '0.01', required: true, default: 220.00 }
+                ]
+            },
+            appointment: {
+                title: '📅 Scheduled Consultations',
+                endpoint: '/api/v1/appointment/',
+                columns: ['id', 'patient_id', 'doctor_id', 'appointment_datetime', 'is_telehealth', 'room_number', 'status'],
+                headers: ['ID', 'Patient ID', 'Doctor ID', 'Date & Time', 'Telehealth', 'Room', 'Status'],
+                fields: [
+                    { name: 'patient_id', label: 'Patient ID', type: 'number', required: true, default: 1 },
+                    { name: 'doctor_id', label: 'Doctor ID', type: 'number', required: true, default: 1 },
+                    { name: 'appointment_datetime', label: 'Date & Time', type: 'datetime-local', required: true, default: '2026-09-15T10:00' },
+                    { name: 'reason', label: 'Consultation Reason', type: 'text', required: true, default: 'Routine health checkup and physical diagnostics' },
+                    { name: 'room_number', label: 'Room Number', type: 'text', default: 'Room-204' },
+                    { name: 'is_telehealth', label: 'Telehealth Consultation', type: 'select', options: ['false', 'true'] },
+                    { name: 'status', label: 'Status', type: 'select', options: ['Scheduled', 'Completed', 'Cancelled'] }
+                ]
+            },
+            ehr: {
+                title: '📁 Electronic Health Records (EHR)',
+                endpoint: '/api/v1/ehr/',
+                columns: ['id', 'patient_id', 'record_date', 'diagnosis', 'created_by_doctor_id'],
+                headers: ['ID', 'Patient ID', 'Record Date', 'Diagnosis', 'Doctor ID'],
+                fields: [
+                    { name: 'patient_id', label: 'Patient ID', type: 'number', required: true, default: 1 },
+                    { name: 'created_by_doctor_id', label: 'Doctor ID', type: 'number', required: true, default: 1 },
+                    { name: 'record_date', label: 'Record Date', type: 'date', required: true, default: '2026-09-01' },
+                    { name: 'diagnosis', label: 'Clinical Diagnosis', type: 'text', required: true, default: 'Hypertension Stage 1, asymptomatic' },
+                    { name: 'treatment_plan', label: 'Treatment Plan', type: 'text', default: 'Low sodium diet, daily vitals logging, re-evaluate in 30 days.' }
+                ]
+            },
+            clinical_note: {
+                title: '📝 Clinical Notes (SOAP)',
+                endpoint: '/api/v1/clinical_note/',
+                columns: ['id', 'appointment_id', 'doctor_id', 'subjective', 'assessment', 'is_finalized'],
+                headers: ['ID', 'Appt #', 'Doctor #', 'Subjective', 'Assessment', 'Finalized'],
+                fields: [
+                    { name: 'appointment_id', label: 'Appointment ID', type: 'number', required: true, default: 1 },
+                    { name: 'doctor_id', label: 'Doctor ID', type: 'number', required: true, default: 1 },
+                    { name: 'subjective', label: 'Subjective (Patient Reported)', type: 'text', required: true, default: 'Patient reports mild fatigue and headaches.' },
+                    { name: 'objective', label: 'Objective (Clinical Observations)', type: 'text', required: true, default: 'BP 128/82, HR 74, Normal heart and lung sounds.' },
+                    { name: 'assessment', label: 'Assessment', type: 'text', required: true, default: 'Mild work-related fatigue with borderline blood pressure.' },
+                    { name: 'plan', label: 'Plan', type: 'text', required: true, default: 'Hydration, 8 hours sleep, follow-up if symptoms persist.' }
+                ]
+            },
+            laboratory: {
+                title: '🔬 Laboratory & Diagnostic Tests',
+                endpoint: '/api/v1/laboratory/',
+                columns: ['id', 'patient_id', 'test_name', 'request_date', 'status', 'performed_by'],
+                headers: ['ID', 'Patient ID', 'Test Name', 'Request Date', 'Status', 'Technician'],
+                fields: [
+                    { name: 'patient_id', label: 'Patient ID', type: 'number', required: true, default: 1 },
+                    { name: 'test_name', label: 'Laboratory Test Name', type: 'select', options: ['Complete Blood Count (CBC)', 'Basic Metabolic Panel (BMP)', 'Lipid Panel', 'Liver Function Tests (LFT)', 'Thyroid Stimulating Hormone (TSH)', 'Urinalysis', 'HbA1c'], required: true },
+                    { name: 'request_date', label: 'Request Date', type: 'date', required: true, default: '2026-09-01' },
+                    { name: 'status', label: 'Test Status', type: 'select', options: ['Completed', 'Pending', 'InReview'] },
+                    { name: 'performed_by', label: 'Lab Technician', type: 'text', default: 'LabTech_Central' },
+                    { name: 'results', label: 'Diagnostic Results Summary', type: 'text', default: 'All parameters within normal reference limits.' }
+                ]
+            },
+            prescription: {
+                title: '💊 Prescriptions & Medications',
+                endpoint: '/api/v1/prescription/',
+                columns: ['id', 'patient_id', 'medication_name', 'dosage', 'frequency', 'duration', 'is_active'],
+                headers: ['ID', 'Patient ID', 'Medication', 'Dosage', 'Frequency', 'Duration', 'Active'],
+                fields: [
+                    { name: 'patient_id', label: 'Patient ID', type: 'number', required: true, default: 1 },
+                    { name: 'doctor_id', label: 'Prescribing Doctor ID', type: 'number', required: true, default: 1 },
+                    { name: 'medication_name', label: 'Medication Name', type: 'text', required: true, default: 'Amoxicillin 500mg' },
+                    { name: 'dosage', label: 'Dosage', type: 'text', required: true, default: '1 capsule with water' },
+                    { name: 'frequency', label: 'Frequency', type: 'text', required: true, default: 'TID (Three times daily)' },
+                    { name: 'duration', label: 'Duration', type: 'text', required: true, default: '10 days' },
+                    { name: 'start_date', label: 'Start Date', type: 'date', required: true, default: '2026-09-01' },
+                    { name: 'end_date', label: 'End Date', type: 'date', required: true, default: '2026-09-11' }
+                ]
+            },
+            vitals: {
+                title: '🫀 Patient Vitals Logs',
+                endpoint: '/api/v1/vitals/',
+                columns: ['id', 'patient_id', 'recorded_at', 'blood_pressure_systolic', 'blood_pressure_diastolic', 'heart_rate', 'temperature'],
+                headers: ['ID', 'Patient ID', 'Recorded At', 'Systolic', 'Diastolic', 'HR (BPM)', 'Temp (°F)'],
+                fields: [
+                    { name: 'patient_id', label: 'Patient ID', type: 'number', required: true, default: 1 },
+                    { name: 'recorded_at', label: 'Recorded Date & Time', type: 'datetime-local', required: true, default: '2026-09-01T09:30' },
+                    { name: 'temperature', label: 'Body Temperature (°F)', type: 'number', step: '0.1', required: true, default: 98.6 },
+                    { name: 'blood_pressure_systolic', label: 'Systolic BP (mmHg)', type: 'number', required: true, default: 120 },
+                    { name: 'blood_pressure_diastolic', label: 'Diastolic BP (mmHg)', type: 'number', required: true, default: 80 },
+                    { name: 'heart_rate', label: 'Heart Rate (BPM)', type: 'number', required: true, default: 72 }
+                ]
+            },
+            procedure: {
+                title: '🩹 Surgical Procedures',
+                endpoint: '/api/v1/procedure/',
+                columns: ['id', 'patient_id', 'doctor_id', 'procedure_name', 'scheduled_date', 'cost'],
+                headers: ['ID', 'Patient ID', 'Surgeon ID', 'Procedure Name', 'Date', 'Cost ($)'],
+                fields: [
+                    { name: 'patient_id', label: 'Patient ID', type: 'number', required: true, default: 1 },
+                    { name: 'doctor_id', label: 'Lead Surgeon ID', type: 'number', required: true, default: 1 },
+                    { name: 'procedure_name', label: 'Procedure Name', type: 'text', required: true, default: 'Laparoscopic Appendectomy' },
+                    { name: 'scheduled_date', label: 'Scheduled Date', type: 'date', required: true, default: '2026-09-20' },
+                    { name: 'cost', label: 'Procedure Cost ($)', type: 'number', step: '0.01', required: true, default: 2850.00 }
+                ]
+            },
+            allergen: {
+                title: '⚠️ Allergies & Allergen Records',
+                endpoint: '/api/v1/allergen/',
+                columns: ['id', 'patient_id', 'substance', 'severity'],
+                headers: ['ID', 'Patient ID', 'Allergen Substance', 'Severity Level'],
+                fields: [
+                    { name: 'patient_id', label: 'Patient ID', type: 'number', required: true, default: 1 },
+                    { name: 'substance', label: 'Allergen Substance', type: 'text', required: true, default: 'Penicillin' },
+                    { name: 'severity', label: 'Reaction Severity', type: 'select', options: ['Severe', 'High', 'Moderate', 'Mild'], required: true }
+                ]
+            },
+            immunization: {
+                title: '💉 Immunization & Vaccines',
+                endpoint: '/api/v1/immunization/',
+                columns: ['id', 'patient_id', 'vaccine_name', 'administered_date', 'dose_number'],
+                headers: ['ID', 'Patient ID', 'Vaccine Name', 'Date', 'Dose #'],
+                fields: [
+                    { name: 'patient_id', label: 'Patient ID', type: 'number', required: true, default: 1 },
+                    { name: 'vaccine_name', label: 'Vaccine Name', type: 'text', required: true, default: 'Influenza (Flu) Annual Booster' },
+                    { name: 'administered_date', label: 'Administered Date', type: 'date', required: true, default: '2026-09-01' },
+                    { name: 'dose_number', label: 'Dose Number', type: 'number', required: true, default: 1 }
+                ]
+            },
+            pharmacy: {
+                title: '🏪 Pharmacy Drug Inventory',
+                endpoint: '/api/v1/pharmacy/',
+                columns: ['id', 'drug_name', 'generic_name', 'quantity_in_stock', 'unit_price', 'expiry_date'],
+                headers: ['ID', 'Drug Name', 'Generic Name', 'In Stock', 'Price ($)', 'Expiry Date'],
+                fields: [
+                    { name: 'drug_name', label: 'Medication Trade Name', type: 'text', required: true, default: 'Atorvastatin 20mg' },
+                    { name: 'generic_name', label: 'Generic Substance', type: 'text', default: 'Atorvastatin Calcium' },
+                    { name: 'manufacturer', label: 'Manufacturer', type: 'text', default: 'Pfizer Labs' },
+                    { name: 'quantity_in_stock', label: 'Stock Quantity', type: 'number', required: true, default: 450 },
+                    { name: 'unit_price', label: 'Unit Price ($)', type: 'number', step: '0.01', required: true, default: 18.50 },
+                    { name: 'expiry_date', label: 'Expiration Date', type: 'date', required: true, default: '2027-12-31' }
+                ]
+            },
+            ward: {
+                title: '🛏️ Hospital Wards & Bed Capacity',
+                endpoint: '/api/v1/ward/',
+                columns: ['id', 'ward_name', 'ward_type', 'floor_number', 'total_beds', 'occupied_beds', 'charge_per_day'],
+                headers: ['ID', 'Ward Name', 'Type', 'Floor', 'Total Beds', 'Occupied', 'Daily Rate ($)'],
+                fields: [
+                    { name: 'ward_name', label: 'Ward Name / Designation', type: 'text', required: true, default: 'Ward-G (Pediatric Care)' },
+                    { name: 'ward_type', label: 'Ward Type', type: 'select', options: ['General Ward', 'ICU', 'Pediatric Ward', 'Maternity Ward', 'Surgical Ward', 'Cardiology Unit'], required: true },
+                    { name: 'floor_number', label: 'Floor Number', type: 'number', required: true, default: 3 },
+                    { name: 'total_beds', label: 'Total Beds', type: 'number', required: true, default: 30 },
+                    { name: 'occupied_beds', label: 'Occupied Beds', type: 'number', default: 12 },
+                    { name: 'charge_per_day', label: 'Daily Rate ($)', type: 'number', step: '0.01', required: true, default: 250.00 }
+                ]
+            },
+            emergency: {
+                title: '🚨 Emergency Response & Triage',
+                endpoint: '/api/v1/emergency/',
+                columns: ['id', 'patient_id', 'incident_description', 'location', 'dispatch_time', 'triage_level'],
+                headers: ['ID', 'Patient ID', 'Incident Details', 'Location', 'Dispatch Time', 'Triage (1-4)'],
+                fields: [
+                    { name: 'patient_id', label: 'Patient ID (Optional)', type: 'number', default: 1 },
+                    { name: 'incident_description', label: 'Incident Chief Complaint', type: 'text', required: true, default: 'Acute chest pain with respiratory distress' },
+                    { name: 'location', label: 'Incident Location', type: 'text', required: true, default: 'Downtown Medical Plaza, Sector 4' },
+                    { name: 'dispatch_time', label: 'Dispatch Date & Time', type: 'datetime-local', required: true, default: '2026-09-01T08:15' },
+                    { name: 'triage_level', label: 'Triage Priority Level (1=Highest, 4=Lowest)', type: 'number', required: true, default: 2 }
+                ]
+            },
+            nutrition: {
+                title: '🍎 Dietary & Nutrition Plans',
+                endpoint: '/api/v1/nutrition/',
+                columns: ['id', 'patient_id', 'plan_date', 'diet_type', 'calorie_target'],
+                headers: ['ID', 'Patient ID', 'Plan Date', 'Diet Type', 'Calorie Target (kcal)'],
+                fields: [
+                    { name: 'patient_id', label: 'Patient ID', type: 'number', required: true, default: 1 },
+                    { name: 'plan_date', label: 'Plan Date', type: 'date', required: true, default: '2026-09-01' },
+                    { name: 'diet_type', label: 'Dietary Protocol', type: 'select', options: ['Low Sodium', 'Diabetic Management', 'High Protein', 'Renal Diet', 'Vegetarian Balanced'], required: true },
+                    { name: 'calorie_target', label: 'Daily Calorie Target (kcal)', type: 'number', required: true, default: 2100 }
+                ]
+            },
+            telemedicine: {
+                title: '💻 Telemedicine Virtual Rooms',
+                endpoint: '/api/v1/telemedicine/',
+                columns: ['id', 'appointment_id', 'meeting_link', 'duration_minutes', 'call_quality'],
+                headers: ['ID', 'Appt #', 'Meeting Link', 'Duration (Mins)', 'Quality'],
+                fields: [
+                    { name: 'appointment_id', label: 'Appointment ID', type: 'number', required: true, default: 1 },
+                    { name: 'meeting_link', label: 'Meeting Link', type: 'text', required: true, default: 'https://telehealth.careflow.com/room/conf-live' },
+                    { name: 'duration_minutes', label: 'Duration (Minutes)', type: 'number', default: 30 },
+                    { name: 'call_quality', label: 'Call Quality Rating', type: 'select', options: ['Excellent', 'Good', 'Satisfactory'] }
+                ]
+            },
+            billing: {
+                title: '💳 Billing & Invoices',
+                endpoint: '/api/v1/billing/',
+                columns: ['id', 'invoice_number', 'patient_id', 'invoice_date', 'total_amount', 'net_amount', 'status'],
+                headers: ['ID', 'Invoice #', 'Patient ID', 'Date', 'Total ($)', 'Net ($)', 'Status'],
+                fields: [
+                    { name: 'patient_id', label: 'Patient ID', type: 'number', required: true, default: 1 },
+                    { name: 'invoice_number', label: 'Invoice Number', type: 'text', required: true, default: 'INV-2026-88091' },
+                    { name: 'invoice_date', label: 'Invoice Date', type: 'date', required: true, default: '2026-09-01' },
+                    { name: 'total_amount', label: 'Total Amount ($)', type: 'number', step: '0.01', required: true, default: 350.00 },
+                    { name: 'net_amount', label: 'Net Amount ($)', type: 'number', step: '0.01', required: true, default: 350.00 },
+                    { name: 'status', label: 'Payment Status', type: 'select', options: ['Unpaid', 'Paid', 'PartiallyPaid'], required: true }
+                ]
+            },
+            insurance: {
+                title: '🛡️ Health Insurance Policies',
+                endpoint: '/api/v1/insurance/',
+                columns: ['id', 'patient_id', 'provider_name', 'policy_number', 'expiry_date'],
+                headers: ['ID', 'Patient ID', 'Provider', 'Policy Number', 'Expiry Date'],
+                fields: [
+                    { name: 'patient_id', label: 'Patient ID', type: 'number', required: true, default: 1 },
+                    { name: 'provider_name', label: 'Insurance Provider', type: 'text', required: true, default: 'BlueCross Health Premier' },
+                    { name: 'policy_number', label: 'Policy Number', type: 'text', required: true, default: 'POL-HLTH-994120' },
+                    { name: 'expiry_date', label: 'Policy Expiry Date', type: 'date', required: true, default: '2027-06-30' }
+                ]
+            },
+            analytics: {
+                title: '📈 Hospital Operations Analytics',
+                endpoint: '/api/v1/analytics/',
+                columns: ['id', 'report_name', 'generated_at', 'data_summary', 'revenue_metric', 'occupancy_metric'],
+                headers: ['ID', 'Report Name', 'Generated At', 'Summary', 'Revenue ($)', 'Occupancy (%)'],
+                fields: [
+                    { name: 'report_name', label: 'Analytics Report Name', type: 'text', required: true, default: 'Monthly Emergency Turnover KPI' },
+                    { name: 'generated_at', label: 'Generated Date & Time', type: 'datetime-local', required: true, default: '2026-09-01T10:00' },
+                    { name: 'data_summary', label: 'Executive Summary', type: 'text', required: true, default: 'Emergency intake response times improved by 14% this quarter.' },
+                    { name: 'revenue_metric', label: 'Revenue Metric ($)', type: 'number', default: 85000 },
+                    { name: 'occupancy_metric', label: 'Occupancy Metric (%)', type: 'number', default: 82 }
+                ]
+            },
+            notification: {
+                title: '🔔 Alerts & Notifications',
+                endpoint: '/api/v1/notification/',
+                columns: ['id', 'recipient_type', 'recipient_id', 'message', 'channel', 'status'],
+                headers: ['ID', 'Recipient Type', 'Recipient ID', 'Broadcast Message', 'Channel', 'Status'],
+                fields: [
+                    { name: 'recipient_type', label: 'Recipient Category', type: 'select', options: ['Patient', 'Doctor', 'Staff'], required: true },
+                    { name: 'recipient_id', label: 'Recipient ID', type: 'number', required: true, default: 1 },
+                    { name: 'message', label: 'Broadcast Message', type: 'text', required: true, default: 'Reminder: Your upcoming clinical consultation is scheduled tomorrow.' },
+                    { name: 'channel', label: 'Delivery Channel', type: 'select', options: ['SMS', 'Email', 'InApp'], required: true },
+                    { name: 'status', label: 'Status', type: 'select', options: ['Sent', 'Pending', 'Failed'] }
+                ]
+            },
+            audit_log: {
+                title: '📜 Security Audit Trails',
+                endpoint: '/api/v1/audit_log/',
+                columns: ['id', 'user_id', 'action', 'entity_type', 'ip_address', 'timestamp'],
+                headers: ['ID', 'User ID', 'Audit Action', 'Entity Type', 'IP Address', 'Timestamp'],
+                fields: [
+                    { name: 'user_id', label: 'User ID', type: 'number', default: 1 },
+                    { name: 'action', label: 'Security Action', type: 'text', required: true, default: 'PATIENT_RECORD_VIEWED' },
+                    { name: 'entity_type', label: 'Target Entity Type', type: 'text', required: true, default: 'Patient' },
+                    { name: 'entity_id', label: 'Entity ID', type: 'number', default: 1 },
+                    { name: 'ip_address', label: 'Origin IP Address', type: 'text', default: '192.168.1.105' }
+                ]
+            },
+            patient_portal: {
+                title: '🌐 Patient Portal Accounts',
+                endpoint: '/api/v1/patient_portal/',
+                columns: ['id', 'patient_id', 'username', 'failed_login_attempts', 'is_locked'],
+                headers: ['ID', 'Patient ID', 'Username', 'Failed Attempts', 'Locked'],
+                fields: [
+                    { name: 'patient_id', label: 'Patient ID', type: 'number', required: true, default: 1 },
+                    { name: 'username', label: 'Portal Username', type: 'text', required: true, default: 'patient_user_portal' },
+                    { name: 'password_hash', label: 'Initial Security Token', type: 'text', required: true, default: 'secret_hash_token_2026' }
+                ]
+            },
+            security: {
+                title: '🔒 Security & Access Control',
+                endpoint: '/api/v1/security/',
+                columns: ['id', 'user_id', 'role', 'permissions', 'last_password_change'],
+                headers: ['ID', 'User ID', 'Role Designation', 'Permissions', 'Last PW Change'],
+                fields: [
+                    { name: 'user_id', label: 'Staff User ID', type: 'number', required: true, default: 1 },
+                    { name: 'role', label: 'Security Role', type: 'select', options: ['SystemAdmin', 'ChiefMedicalOfficer', 'SeniorDoctor', 'StaffNurse', 'BillingClerk', 'Pharmacist'], required: true },
+                    { name: 'permissions', label: 'Granted Permissions', type: 'text', required: true, default: 'READ,WRITE,EXECUTE,REPORTING' },
+                    { name: 'last_password_change', label: 'Password Date & Time', type: 'datetime-local', required: true, default: '2026-09-01T10:00' }
+                ]
+            }
+        };
+
+        function switchTab(domain) {
+            currentDomain = domain;
+            currentOffset = 0;
+            newlyAddedId = null;
+            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+            
+            const activeNav = Array.from(document.querySelectorAll('.nav-item')).find(el => {
+                const onclickAttr = el.getAttribute('onclick') || '';
+                return onclickAttr.includes(`'${domain}'`);
+            });
+            if (activeNav) activeNav.classList.add('active');
+
+            const meta = domainMeta[domain] || { title: domain };
+            document.getElementById('page-heading').innerHTML = meta.title;
+
+            // Show Add Record button on topbar whenever inside a table domain
+            const addBtn = document.getElementById('primary-add-btn');
+            addBtn.style.display = domain === 'dashboard' ? 'none' : 'inline-flex';
+            addBtn.innerHTML = `<span>➕</span> Add ${domain.replace('_', ' ')}`;
+
+            loadActiveView();
+        }
+
+        function switchTabAndCreate(domain) {
+            switchTab(domain);
+            setTimeout(() => {
+                openCreateModal();
+            }, 100);
+        }
+
+        async function triggerRefresh() {
+            const icon = document.getElementById('refresh-icon');
+            icon.classList.add('rotating');
+            await loadActiveView();
+            setTimeout(() => {
+                icon.classList.remove('rotating');
+                showToast('View refreshed with live database records.', 'success');
+            }, 300);
+        }
+
+        function handleSortChange() {
+            sortDirection = document.getElementById('sort-order-select').value;
+            currentOffset = 0;
+            loadDomainTable(currentDomain);
+        }
+
+        function prevPage() {
+            if (currentOffset >= pageSize) {
+                currentOffset -= pageSize;
+                loadDomainTable(currentDomain);
+            }
+        }
+
+        function nextPage() {
+            if (currentOffset + pageSize < totalRecordsCount) {
+                currentOffset += pageSize;
+                loadDomainTable(currentDomain);
+            }
+        }
+
+        async function loadActiveView() {
+            if (currentDomain === 'dashboard') {
+                document.getElementById('view-dashboard').style.display = 'block';
+                document.getElementById('view-generic-table').style.display = 'none';
+                await loadDashboardData();
+            } else {
+                document.getElementById('view-dashboard').style.display = 'none';
+                document.getElementById('view-generic-table').style.display = 'block';
+                await loadDomainTable(currentDomain);
+            }
+        }
+
+        async function loadDashboardData() {
+            try {
+                const [pRes, dRes, aRes, wRes] = await Promise.all([
+                    fetch('/api/v1/patient/?limit=1').then(r => r.json()),
+                    fetch('/api/v1/doctor/?limit=1').then(r => r.json()),
+                    fetch('/api/v1/appointment/?limit=10&sort_by=id&sort_desc=true').then(r => r.json()),
+                    fetch('/api/v1/ward/?limit=10').then(r => r.json())
+                ]);
+
+                document.getElementById('stat-patients').innerText = pRes.total_count || 0;
+                document.getElementById('stat-doctors').innerText = dRes.total_count || 0;
+                document.getElementById('stat-appointments').innerText = aRes.total_count || 0;
+
+                const tbody = document.querySelector('#dashboard-recent-table tbody');
+                tbody.innerHTML = '';
+                (aRes.items || []).forEach(appt => {
+                    const statusClass = appt.status === 'Completed' ? 'badge-success' : appt.status === 'Scheduled' ? 'badge-info' : 'badge-warning';
+                    tbody.innerHTML += `
+                        <tr id="dashboard-row-${appt.id}">
+                            <td>#${appt.id}</td>
+                            <td>Patient #${appt.patient_id}</td>
+                            <td>Doctor #${appt.doctor_id}</td>
+                            <td>${new Date(appt.appointment_datetime).toLocaleString()}</td>
+                            <td>${appt.is_telehealth ? '<span class="badge badge-info">Telehealth</span>' : 'Clinic'}</td>
+                            <td>${appt.room_number || 'Room-101'}</td>
+                            <td><span class="badge ${statusClass}">${appt.status}</span></td>
+                            <td>
+                                ${appt.status === 'Scheduled' ? `
+                                    <button class="btn btn-success btn-sm" onclick="quickUpdateApptStatus(${appt.id}, 'Completed')">✅ Done</button>
+                                    <button class="btn btn-secondary btn-sm" onclick="quickUpdateApptStatus(${appt.id}, 'Cancelled')">❌ Cancel</button>
+                                ` : '—'}
+                                <button class="btn btn-danger btn-sm" onclick="confirmDeleteRecord(${appt.id}, 'appointment')">🗑️</button>
+                            </td>
+                        </tr>
+                    `;
+                });
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        async function quickUpdateApptStatus(id, newStatus) {
+            try {
+                const res = await fetch(`/api/v1/appointment/${id}`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ status: newStatus })
+                });
+                if (!res.ok) throw new Error('Status update failed');
+                showToast(`Appointment #${id} marked as ${newStatus}`);
+                loadDashboardData();
+            } catch (err) {
+                showToast(err.message, 'danger');
+            }
+        }
+
+        async function loadDomainTable(domain) {
+            const meta = domainMeta[domain];
+            if (!meta || !meta.endpoint) return;
+
+            document.getElementById('table-card-title').innerText = `${meta.title}`;
+            document.getElementById('generic-search').value = '';
+
+            const isDesc = sortDirection === 'desc';
+            const url = `${meta.endpoint}?limit=${pageSize}&offset=${currentOffset}&sort_by=id&sort_desc=${isDesc}`;
+
+            try {
+                const res = await fetch(url).then(r => r.json());
+                rawDomainData = res.items || [];
+                totalRecordsCount = res.total_count || rawDomainData.length;
+                document.getElementById('record-count-badge').innerText = `${totalRecordsCount} records`;
+
+                // Update pagination bar
+                const startIdx = totalRecordsCount === 0 ? 0 : currentOffset + 1;
+                const endIdx = Math.min(currentOffset + pageSize, totalRecordsCount);
+                document.getElementById('pagination-info').innerText = `Showing ${startIdx} to ${endIdx} of ${totalRecordsCount} records`;
+                
+                const currentPage = Math.floor(currentOffset / pageSize) + 1;
+                const totalPages = Math.max(1, Math.ceil(totalRecordsCount / pageSize));
+                document.getElementById('current-page-display').innerText = `Page ${currentPage} of ${totalPages}`;
+
+                document.getElementById('btn-prev').disabled = currentOffset <= 0;
+                document.getElementById('btn-next').disabled = currentOffset + pageSize >= totalRecordsCount;
+
+                // Render Table Header
+                const thead = document.getElementById('generic-table-head');
+                thead.innerHTML = '<tr>' + meta.headers.map(h => `<th>${h}</th>`).join('') + '<th>Actions</th></tr>';
+
+                renderDomainRows(rawDomainData);
+            } catch (err) {
+                showToast(`Failed to load ${domain} data`, 'danger');
+            }
+        }
+
+        function renderDomainRows(list) {
+            const meta = domainMeta[currentDomain];
+            const tbody = document.getElementById('generic-table-body');
+            tbody.innerHTML = '';
+
+            if (list.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="${meta.headers.length + 1}" style="text-align: center; color: var(--text-muted); padding: 30px;">No records found. Click "➕ Add Record" to create a new one!</td></tr>`;
+                return;
+            }
+
+            list.forEach(item => {
+                const isNew = item.id === newlyAddedId;
+                let rowHtml = `<tr id="row-${item.id}" class="${isNew ? 'row-highlight' : ''}">`;
+                
+                meta.columns.forEach((col, idx) => {
+                    let val = item[col];
+                    if (typeof val === 'boolean') {
+                        val = val ? '<span class="badge badge-success">Yes</span>' : '<span class="badge badge-warning">No</span>';
+                    } else if (col === 'status') {
+                        const sClass = val === 'Completed' || val === 'Paid' ? 'badge-success' : val === 'Scheduled' ? 'badge-info' : 'badge-warning';
+                        val = `<span class="badge ${sClass}">${val}</span>`;
+                    } else if (val === null || val === undefined) {
+                        val = '—';
+                    }
+
+                    if (idx === 0 && isNew) {
+                        val = `<strong>#${item.id}</strong> <span class="badge badge-new">New</span>`;
+                    }
+
+                    rowHtml += `<td>${val}</td>`;
+                });
+
+                rowHtml += `
+                    <td>
+                        <button class="btn btn-secondary btn-sm" onclick="openEditModal(${item.id})">✏️ Edit</button>
+                        <button class="btn btn-danger btn-sm" onclick="confirmDeleteRecord(${item.id}, '${currentDomain}')">🗑️ Delete</button>
+                    </td>
+                `;
+
+                rowHtml += '</tr>';
+                tbody.innerHTML += rowHtml;
+            });
+        }
+
+        function handleSearchFilter() {
+            const q = document.getElementById('generic-search').value.toLowerCase();
+            const filtered = rawDomainData.filter(item => {
+                return Object.values(item).some(v => String(v).toLowerCase().includes(q));
+            });
+            renderDomainRows(filtered);
+        }
+
+        function openCreateModal() {
+            let targetDomain = currentDomain;
+            if (targetDomain === 'dashboard') {
+                targetDomain = 'patient';
+                switchTab('patient');
+            }
+
+            const meta = domainMeta[targetDomain];
+            if (!meta || !meta.fields) {
+                showToast(`Form not configured for ${targetDomain}`, 'warning');
+                return;
+            }
+
+            document.getElementById('crud-modal-title').innerText = `Add New ${meta.title.replace(/[^a-zA-Z0-9\s&()]/g, '').trim()}`;
+            document.getElementById('form-entity-id').value = '';
+            document.getElementById('modal-save-btn').innerText = 'Create Record';
+            
+            const fieldsContainer = document.getElementById('crud-modal-fields');
+            fieldsContainer.innerHTML = '';
+
+            meta.fields.forEach(f => {
+                if (f.type === 'select') {
+                    fieldsContainer.innerHTML += `
+                        <div class="form-group">
+                            <label>${f.label} ${f.required ? '*' : ''}</label>
+                            <select id="field-${f.name}" class="form-control" ${f.required ? 'required' : ''}>
+                                ${f.options.map(opt => `<option value="${opt}">${opt}</option>`).join('')}
+                            </select>
+                        </div>
+                    `;
+                } else {
+                    fieldsContainer.innerHTML += `
+                        <div class="form-group">
+                            <label>${f.label} ${f.required ? '*' : ''}</label>
+                            <input type="${f.type}" ${f.step ? `step="${f.step}"` : ''} id="field-${f.name}" class="form-control" ${f.required ? 'required' : ''} value="${f.default || ''}">
+                        </div>
+                    `;
+                }
+            });
+
+            document.getElementById('crud-modal').style.display = 'flex';
+        }
+
+        function openEditModal(id) {
+            const item = rawDomainData.find(x => x.id === id);
+            if (!item) return;
+
+            openCreateModal();
+            const meta = domainMeta[currentDomain];
+            document.getElementById('crud-modal-title').innerText = `Edit Record #${id}`;
+            document.getElementById('form-entity-id').value = id;
+            document.getElementById('modal-save-btn').innerText = 'Save Changes';
+
+            meta.fields.forEach(f => {
+                const el = document.getElementById(`field-${f.name}`);
+                if (el && item[f.name] !== undefined && item[f.name] !== null) {
+                    if (f.type === 'datetime-local' && item[f.name]) {
+                        el.value = item[f.name].substring(0, 16);
+                    } else {
+                        el.value = item[f.name];
+                    }
+                }
+            });
+        }
+
+        function closeCrudModal() {
+            document.getElementById('crud-modal').style.display = 'none';
+        }
+
+        async function handleFormSubmit(e) {
+            e.preventDefault();
+            const id = document.getElementById('form-entity-id').value;
+            const meta = domainMeta[currentDomain];
+
+            const payload = {};
+            meta.fields.forEach(f => {
+                const el = document.getElementById(`field-${f.name}`);
+                if (el) {
+                    let val = el.value;
+                    if (val === "" && !f.required) {
+                        val = null;
+                    } else if (f.type === 'number') {
+                        val = (val === "" || isNaN(val)) ? (f.default || 0) : (f.step ? parseFloat(val) : parseInt(val, 10));
+                    } else if (f.type === 'select' && (f.name.startsWith('is_') || f.name === 'is_available' || f.name === 'is_finalized' || f.name === 'is_active' || f.name === 'is_telehealth' || f.name === 'is_locked')) {
+                        val = (val === 'true' || val === true);
+                    } else if (f.type === 'datetime-local') {
+                        if (val && val.length === 16) val = val + ":00";
+                    }
+                    payload[f.name] = val;
+                }
+            });
+
+            // Ensure is_active flag defaults to true
+            if (payload.is_active === undefined && meta.fields.some(f => f.name === 'is_active')) {
+                payload.is_active = true;
+            }
+
+            const isEdit = Boolean(id && id.trim() !== "");
+            const url = isEdit ? `${meta.endpoint}${id}` : meta.endpoint;
+            const method = isEdit ? 'PUT' : 'POST';
+
+            try {
+                const res = await fetch(url, {
+                    method,
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                if (!res.ok) {
+                    const err = await res.json();
+                    let errMsg = 'Validation failed';
+                    if (err.detail) {
+                        errMsg = typeof err.detail === 'string' ? err.detail : JSON.stringify(err.detail);
+                    }
+                    throw new Error(errMsg);
+                }
+                const saved = await res.json();
+                newlyAddedId = saved.id || (isEdit ? parseInt(id, 10) : null);
+                
+                // If newly created, force newest-first sort so it appears on Row 1!
+                if (!isEdit) {
+                    sortDirection = 'desc';
+                    document.getElementById('sort-order-select').value = 'desc';
+                    currentOffset = 0;
+                }
+
+                showToast(isEdit ? `Record #${id} updated successfully!` : `New Record #${saved.id} created at top of table!`, 'success');
+                closeCrudModal();
+                loadDomainTable(currentDomain);
+            } catch (err) {
+                showToast(err.message, 'danger');
+            }
+        }
+
+        // Custom Delete Confirmation Modal
+        function confirmDeleteRecord(id, domain) {
+            pendingDeleteId = { id, domain: domain || currentDomain };
+            document.getElementById('delete-modal-text').innerText = `Are you sure you want to permanently delete Record #${id} from ${pendingDeleteId.domain.replace('_', ' ')}?`;
+            document.getElementById('delete-confirm-modal').style.display = 'flex';
+        }
+
+        function closeDeleteModal() {
+            document.getElementById('delete-confirm-modal').style.display = 'none';
+            pendingDeleteId = null;
+        }
+
+        async function executeDeleteRecord() {
+            if (!pendingDeleteId) return;
+            const { id, domain } = pendingDeleteId;
+            const meta = domainMeta[domain];
+            
+            try {
+                const res = await fetch(`${meta.endpoint}${id}`, { method: 'DELETE' });
+                if (!res.ok) throw new Error('Deletion failed on server');
+                
+                showToast(`Record #${id} permanently deleted from database.`, 'warning');
+                closeDeleteModal();
+
+                if (currentDomain === 'dashboard') {
+                    loadDashboardData();
+                } else {
+                    loadDomainTable(currentDomain);
+                }
+            } catch (err) {
+                showToast(err.message, 'danger');
+                closeDeleteModal();
+            }
+        }
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toasts');
+            const toast = document.createElement('div');
+            toast.className = `toast toast-${type}`;
+            const icon = type === 'success' ? '✅' : type === 'warning' ? '⚠️' : '❌';
+            toast.innerHTML = `<span>${icon}</span><span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 4000);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            loadDashboardData();
+        });
+    </script>
+</body>
+</html>
