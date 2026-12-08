@@ -8,11 +8,11 @@ from typing import Optional, List, Any
 from pydantic import BaseModel, Field, EmailStr, field_validator, ConfigDict
 
 class LaboratoryBase(BaseModel):
-    patient_id: Optional[int] = Field(..., description='The patient_id field of Laboratory')
-    test_name: Optional[str] = Field(..., description='The test_name field of Laboratory')
-    request_date: Optional[date] = Field(..., description='The request_date field of Laboratory')
+    patient_id: Optional[int] = Field(None, description='The patient_id field of Laboratory')
+    test_name: Optional[str] = Field(None, description='The test_name field of Laboratory')
+    request_date: Optional[date] = Field(None, description='The request_date field of Laboratory')
     results: Optional[str] = Field(None, description='The results field of Laboratory')
-    status: Optional[str] = Field(..., description='The status field of Laboratory')
+    status: Optional[str] = Field(None, description='The status field of Laboratory')
     performed_by: Optional[str] = Field(None, description='The performed_by field of Laboratory')
     completed_date: Optional[date] = Field(None, description='The completed_date field of Laboratory')
 
