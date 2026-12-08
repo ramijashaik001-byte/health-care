@@ -8,10 +8,10 @@ from typing import Optional, List, Any
 from pydantic import BaseModel, Field, EmailStr, field_validator, ConfigDict
 
 class SecurityBase(BaseModel):
-    user_id: Optional[int] = Field(..., description='The user_id field of Security')
-    role: Optional[str] = Field(..., description='The role field of Security')
-    permissions: Optional[str] = Field(..., description='The permissions field of Security')
-    last_password_change: Optional[datetime] = Field(..., description='The last_password_change field of Security')
+    user_id: Optional[int] = Field(None, description='The user_id field of Security')
+    role: Optional[str] = Field(None, description='The role field of Security')
+    permissions: Optional[str] = Field(None, description='The permissions field of Security')
+    last_password_change: Optional[datetime] = Field(None, description='The last_password_change field of Security')
     api_key_hash: Optional[str] = Field(None, description='The api_key_hash field of Security')
     mfa_secret: Optional[str] = Field(None, description='The mfa_secret field of Security')
 

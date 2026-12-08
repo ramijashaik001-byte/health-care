@@ -12,7 +12,7 @@ class SecurityModel(Base):
     __tablename__ = "securities"
 
     id = Column(Integer, primary_key=True, index=True)
-    user_id = Column(Integer, nullable=False, unique=True)
+    user_id = Column(Integer, nullable=False)
     role = Column(String(50), nullable=False, index=True)
     permissions = Column(Text, nullable=False)
     last_password_change = Column(DateTime, nullable=False)
