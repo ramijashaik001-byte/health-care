@@ -21,7 +21,7 @@ class ClinicalNoteModel(Base):
     is_finalized = Column(Boolean, nullable=True, default=False)
 
     # Database Relationships
-    doctor = relationship('DoctorModel')
+    doctor = relationship('DoctorModel', overlaps="clinical_notes")
 
     # Metadata fields
     created_at = Column(DateTime, default=datetime.datetime.utcnow, nullable=False)
