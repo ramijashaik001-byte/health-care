@@ -8,13 +8,13 @@ from typing import Optional, List, Any
 from pydantic import BaseModel, Field, EmailStr, field_validator, ConfigDict
 
 class EHRBase(BaseModel):
-    patient_id: Optional[int] = Field(..., description='The patient_id field of EHR')
-    record_date: Optional[date] = Field(..., description='The record_date field of EHR')
-    diagnosis: Optional[str] = Field(..., description='The diagnosis field of EHR')
+    patient_id: Optional[int] = Field(None, description='The patient_id field of EHR')
+    record_date: Optional[date] = Field(None, description='The record_date field of EHR')
+    diagnosis: Optional[str] = Field(None, description='The diagnosis field of EHR')
     treatment_plan: Optional[str] = Field(None, description='The treatment_plan field of EHR')
     notes: Optional[str] = Field(None, description='The notes field of EHR')
     symptoms: Optional[str] = Field(None, description='The symptoms field of EHR')
-    created_by_doctor_id: Optional[int] = Field(..., description='The created_by_doctor_id field of EHR')
+    created_by_doctor_id: Optional[int] = Field(None, description='The created_by_doctor_id field of EHR')
 
     @field_validator("diagnosis")
     @classmethod
