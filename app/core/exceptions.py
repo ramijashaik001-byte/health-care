@@ -32,5 +32,12 @@ def exception_handler(request: Request, exc: CareFlowException) -> JSONResponse:
     """Global FastAPI exception handler for custom app exceptions."""
     return JSONResponse(
         status_code=exc.status_code,
-        content={"success": False, "error": {"message": exc.message, "type": exc.__class__.__name__}}
+        content={
+            "success": False,
+            "detail": exc.message,
+            "error": {
+                "message": exc.message,
+                "type": exc.__class__.__name__
+            }
+        }
     )
