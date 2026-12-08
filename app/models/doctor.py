@@ -24,8 +24,8 @@ class DoctorModel(Base):
     department_id = Column(Integer, nullable=True)
 
     # Database Relationships
-    appointments = relationship('AppointmentModel')
-    clinical_notes = relationship('ClinicalNoteModel')
+    appointments = relationship('AppointmentModel', overlaps="doctor")
+    clinical_notes = relationship('ClinicalNoteModel', overlaps="doctor")
 
     # Metadata fields
     created_at = Column(DateTime, default=datetime.datetime.utcnow, nullable=False)

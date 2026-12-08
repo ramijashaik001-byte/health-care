@@ -8,14 +8,14 @@ from typing import Optional, List, Any
 from pydantic import BaseModel, Field, EmailStr, field_validator, ConfigDict
 
 class DoctorBase(BaseModel):
-    first_name: Optional[str] = Field(..., description='The first_name field of Doctor')
-    last_name: Optional[str] = Field(..., description='The last_name field of Doctor')
-    email: Optional[str] = Field(..., description='The email field of Doctor')
-    phone: Optional[str] = Field(..., description='The phone field of Doctor')
-    specialty: Optional[str] = Field(..., description='The specialty field of Doctor')
-    license_number: Optional[str] = Field(..., description='The license_number field of Doctor')
+    first_name: Optional[str] = Field(None, description='The first_name field of Doctor')
+    last_name: Optional[str] = Field(None, description='The last_name field of Doctor')
+    email: Optional[str] = Field(None, description='The email field of Doctor')
+    phone: Optional[str] = Field(None, description='The phone field of Doctor')
+    specialty: Optional[str] = Field(None, description='The specialty field of Doctor')
+    license_number: Optional[str] = Field(None, description='The license_number field of Doctor')
     years_of_experience: Optional[int] = Field(None, description='The years_of_experience field of Doctor')
-    consultation_fee: Optional[float] = Field(..., description='The consultation_fee field of Doctor')
+    consultation_fee: Optional[float] = Field(None, description='The consultation_fee field of Doctor')
     is_available: Optional[bool] = Field(None, description='The is_available field of Doctor')
     department_id: Optional[int] = Field(None, description='The department_id field of Doctor')
 
