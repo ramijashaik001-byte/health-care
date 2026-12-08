@@ -8,10 +8,10 @@ from typing import Optional, List, Any
 from pydantic import BaseModel, Field, EmailStr, field_validator, ConfigDict
 
 class ImmunizationBase(BaseModel):
-    patient_id: Optional[int] = Field(..., description='The patient_id field of Immunization')
-    vaccine_name: Optional[str] = Field(..., description='The vaccine_name field of Immunization')
-    administered_date: Optional[date] = Field(..., description='The administered_date field of Immunization')
-    dose_number: Optional[int] = Field(..., description='The dose_number field of Immunization')
+    patient_id: Optional[int] = Field(None, description='The patient_id field of Immunization')
+    vaccine_name: Optional[str] = Field(None, description='The vaccine_name field of Immunization')
+    administered_date: Optional[date] = Field(None, description='The administered_date field of Immunization')
+    dose_number: Optional[int] = Field(None, description='The dose_number field of Immunization')
     manufacturer: Optional[str] = Field(None, description='The manufacturer field of Immunization')
     batch_number: Optional[str] = Field(None, description='The batch_number field of Immunization')
     next_dose_due: Optional[date] = Field(None, description='The next_dose_due field of Immunization')
