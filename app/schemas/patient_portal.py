@@ -8,9 +8,9 @@ from typing import Optional, List, Any
 from pydantic import BaseModel, Field, EmailStr, field_validator, ConfigDict
 
 class PatientPortalBase(BaseModel):
-    patient_id: Optional[int] = Field(..., description='The patient_id field of PatientPortal')
-    username: Optional[str] = Field(..., description='The username field of PatientPortal')
-    password_hash: Optional[str] = Field(..., description='The password_hash field of PatientPortal')
+    patient_id: Optional[int] = Field(None, description='The patient_id field of PatientPortal')
+    username: Optional[str] = Field(None, description='The username field of PatientPortal')
+    password_hash: Optional[str] = Field(None, description='The password_hash field of PatientPortal')
     last_login: Optional[datetime] = Field(None, description='The last_login field of PatientPortal')
     failed_login_attempts: Optional[int] = Field(None, description='The failed_login_attempts field of PatientPortal')
     is_locked: Optional[bool] = Field(None, description='The is_locked field of PatientPortal')
