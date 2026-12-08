@@ -8,12 +8,12 @@ from typing import Optional, List, Any
 from pydantic import BaseModel, Field, EmailStr, field_validator, ConfigDict
 
 class VitalsBase(BaseModel):
-    patient_id: Optional[int] = Field(..., description='The patient_id field of Vitals')
-    recorded_at: Optional[datetime] = Field(..., description='The recorded_at field of Vitals')
-    temperature: Optional[float] = Field(..., description='The temperature field of Vitals')
-    blood_pressure_systolic: Optional[int] = Field(..., description='The blood_pressure_systolic field of Vitals')
-    blood_pressure_diastolic: Optional[int] = Field(..., description='The blood_pressure_diastolic field of Vitals')
-    heart_rate: Optional[int] = Field(..., description='The heart_rate field of Vitals')
+    patient_id: Optional[int] = Field(None, description='The patient_id field of Vitals')
+    recorded_at: Optional[datetime] = Field(None, description='The recorded_at field of Vitals')
+    temperature: Optional[float] = Field(None, description='The temperature field of Vitals')
+    blood_pressure_systolic: Optional[int] = Field(None, description='The blood_pressure_systolic field of Vitals')
+    blood_pressure_diastolic: Optional[int] = Field(None, description='The blood_pressure_diastolic field of Vitals')
+    heart_rate: Optional[int] = Field(None, description='The heart_rate field of Vitals')
     oxygen_saturation: Optional[float] = Field(None, description='The oxygen_saturation field of Vitals')
     respiratory_rate: Optional[int] = Field(None, description='The respiratory_rate field of Vitals')
 
