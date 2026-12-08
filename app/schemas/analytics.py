@@ -8,10 +8,10 @@ from typing import Optional, List, Any
 from pydantic import BaseModel, Field, EmailStr, field_validator, ConfigDict
 
 class AnalyticsBase(BaseModel):
-    report_name: Optional[str] = Field(..., description='The report_name field of Analytics')
-    generated_at: Optional[datetime] = Field(..., description='The generated_at field of Analytics')
+    report_name: Optional[str] = Field(None, description='The report_name field of Analytics')
+    generated_at: Optional[datetime] = Field(None, description='The generated_at field of Analytics')
     parameters: Optional[str] = Field(None, description='The parameters field of Analytics')
-    data_summary: Optional[str] = Field(..., description='The data_summary field of Analytics')
+    data_summary: Optional[str] = Field(None, description='The data_summary field of Analytics')
     revenue_metric: Optional[float] = Field(None, description='The revenue_metric field of Analytics')
     occupancy_metric: Optional[float] = Field(None, description='The occupancy_metric field of Analytics')
 
