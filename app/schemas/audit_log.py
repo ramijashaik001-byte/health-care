@@ -9,12 +9,12 @@ from pydantic import BaseModel, Field, EmailStr, field_validator, ConfigDict
 
 class AuditLogBase(BaseModel):
     user_id: Optional[int] = Field(None, description='The user_id field of AuditLog')
-    action: Optional[str] = Field(..., description='The action field of AuditLog')
-    entity_type: Optional[str] = Field(..., description='The entity_type field of AuditLog')
+    action: Optional[str] = Field(None, description='The action field of AuditLog')
+    entity_type: Optional[str] = Field(None, description='The entity_type field of AuditLog')
     entity_id: Optional[int] = Field(None, description='The entity_id field of AuditLog')
     details: Optional[str] = Field(None, description='The details field of AuditLog')
     ip_address: Optional[str] = Field(None, description='The ip_address field of AuditLog')
-    timestamp: Optional[datetime] = Field(..., description='The timestamp field of AuditLog')
+    timestamp: Optional[datetime] = Field(None, description='The timestamp field of AuditLog')
 
     @field_validator("action")
     @classmethod
@@ -52,7 +52,7 @@ class AuditLogCreate(AuditLogBase):
     """Validation schema for creating a new AuditLog entity."""
     action: str = Field(..., description='action must be provided')
     entity_type: str = Field(..., description='entity_type must be provided')
-    timestamp: datetime = Field(..., description='timestamp must be provided')
+    timestamp: Optional[datetime] = Field(None, description='timestamp is optional and defaults to current time')
 
 class AuditLogUpdate(AuditLogBase):
     """Validation schema for updating existing AuditLog entities. All fields are optional."""
