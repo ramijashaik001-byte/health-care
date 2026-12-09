@@ -8,13 +8,13 @@ from typing import Optional, List, Any
 from pydantic import BaseModel, Field, EmailStr, field_validator, ConfigDict
 
 class PharmacyBase(BaseModel):
-    drug_name: Optional[str] = Field(..., description='The drug_name field of Pharmacy')
+    drug_name: Optional[str] = Field(None, description='The drug_name field of Pharmacy')
     generic_name: Optional[str] = Field(None, description='The generic_name field of Pharmacy')
     manufacturer: Optional[str] = Field(None, description='The manufacturer field of Pharmacy')
-    quantity_in_stock: Optional[int] = Field(..., description='The quantity_in_stock field of Pharmacy')
-    unit_price: Optional[float] = Field(..., description='The unit_price field of Pharmacy')
+    quantity_in_stock: Optional[int] = Field(None, description='The quantity_in_stock field of Pharmacy')
+    unit_price: Optional[float] = Field(None, description='The unit_price field of Pharmacy')
     reorder_level: Optional[int] = Field(None, description='The reorder_level field of Pharmacy')
-    expiry_date: Optional[date] = Field(..., description='The expiry_date field of Pharmacy')
+    expiry_date: Optional[date] = Field(None, description='The expiry_date field of Pharmacy')
     supplier_contact: Optional[str] = Field(None, description='The supplier_contact field of Pharmacy')
 
     @field_validator("drug_name")
