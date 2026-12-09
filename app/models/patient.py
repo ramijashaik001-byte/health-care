@@ -26,9 +26,9 @@ class PatientModel(Base):
     is_active = Column(Boolean, nullable=True, default=True)
 
     # Database Relationships
-    appointments = relationship('AppointmentModel')
-    ehrs = relationship('EHRModel')
-    billings = relationship('BillingModel')
+    appointments = relationship('AppointmentModel', overlaps="patient")
+    ehrs = relationship('EHRModel', overlaps="patient")
+    billings = relationship('BillingModel', overlaps="patient")
 
     # Metadata fields
     created_at = Column(DateTime, default=datetime.datetime.utcnow, nullable=False)
