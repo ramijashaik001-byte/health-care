@@ -8,8 +8,8 @@ from typing import Optional, List, Any
 from pydantic import BaseModel, Field, EmailStr, field_validator, ConfigDict
 
 class TelemedicineBase(BaseModel):
-    appointment_id: Optional[int] = Field(..., description='The appointment_id field of Telemedicine')
-    meeting_link: Optional[str] = Field(..., description='The meeting_link field of Telemedicine')
+    appointment_id: Optional[int] = Field(None, description='The appointment_id field of Telemedicine')
+    meeting_link: Optional[str] = Field(None, description='The meeting_link field of Telemedicine')
     token: Optional[str] = Field(None, description='The token field of Telemedicine')
     duration_minutes: Optional[int] = Field(None, description='The duration_minutes field of Telemedicine')
     call_quality: Optional[str] = Field(None, description='The call_quality field of Telemedicine')
