@@ -8,10 +8,10 @@ from typing import Optional, List, Any
 from pydantic import BaseModel, Field, EmailStr, field_validator, ConfigDict
 
 class NotificationBase(BaseModel):
-    recipient_type: Optional[str] = Field(..., description='The recipient_type field of Notification')
-    recipient_id: Optional[int] = Field(..., description='The recipient_id field of Notification')
-    message: Optional[str] = Field(..., description='The message field of Notification')
-    channel: Optional[str] = Field(..., description='The channel field of Notification')
+    recipient_type: Optional[str] = Field(None, description='The recipient_type field of Notification')
+    recipient_id: Optional[int] = Field(None, description='The recipient_id field of Notification')
+    message: Optional[str] = Field(None, description='The message field of Notification')
+    channel: Optional[str] = Field(None, description='The channel field of Notification')
     status: Optional[str] = Field(None, description='The status field of Notification')
     retry_count: Optional[int] = Field(None, description='The retry_count field of Notification')
     scheduled_time: Optional[datetime] = Field(None, description='The scheduled_time field of Notification')
