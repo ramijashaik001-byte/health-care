@@ -87,19 +87,59 @@ async def custom_swagger_ui_html():
     <html>
     <head>
         <meta charset="UTF-8">
-        <title>CareFlow Healthcare System - Swagger UI</title>
-        <link rel="stylesheet" type="text/css" href="/static/swagger-ui.css" >
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>CareFlow Healthcare System - API Portal</title>
+        <link rel="stylesheet" type="text/css" href="/static/swagger-ui.css">
         <link rel="icon" type="image/png" href="/static/favicon.png" />
         <style>
-          html { box-sizing: border-box; overflow: -y-scroll; }
+          html { box-sizing: border-box; overflow-y: scroll; }
           *, *:before, *:after { box-sizing: inherit; }
-          body { margin:0; background: #fafafa; }
+          body { margin: 0; background: #f8fafc; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+          .careflow-header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #0284c7 100%);
+            color: #ffffff;
+            padding: 16px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+          }
+          .careflow-header h1 {
+            margin: 0;
+            font-size: 20px;
+            font-weight: 600;
+            letter-spacing: -0.025em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+          }
+          .careflow-header .badge {
+            background: rgba(255,255,255,0.2);
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
+          }
+          .swagger-ui .topbar { display: none; }
+          .swagger-ui { max-width: 1300px; margin: 0 auto; padding: 24px; }
+          .swagger-ui .info { margin: 20px 0 30px 0; }
+          .swagger-ui .info .title { font-size: 28px; color: #0f172a; }
+          .swagger-ui .opblock { border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+          .swagger-ui .opblock-tag { font-size: 18px; font-weight: 600; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; margin-top: 24px; color: #1e293b; }
+          .swagger-ui .btn { border-radius: 6px; }
         </style>
     </head>
     <body>
+        <header class="careflow-header">
+            <h1>🏥 CareFlow Healthcare System</h1>
+            <div style="display: flex; gap: 12px; align-items: center;">
+                <span class="badge">FastAPI v1.0.0</span>
+                <span class="badge" style="background: #10b981; color: white;">23 Modules Active</span>
+            </div>
+        </header>
         <div id="swagger-ui"></div>
-        <script src="/static/swagger-ui-bundle.js"> </script>
-        <script src="/static/swagger-ui-standalone-preset.js"> </script>
+        <script src="/static/swagger-ui-bundle.js"></script>
+        <script src="/static/swagger-ui-standalone-preset.js"></script>
         <script>
         window.onload = function() {
           const ui = SwaggerUIBundle({
@@ -143,14 +183,27 @@ async def add_process_time_header(request: Request, call_next):
     logger.info(f"Request path {request.url.path} completed in {process_time:.4f}s")
     return response
 
-@app.get("/")
+from fastapi.responses import HTMLResponse, FileResponse
+
+@app.get("/", response_class=FileResponse, include_in_schema=False)
+@app.get("/dashboard", response_class=FileResponse, include_in_schema=False)
+@app.get("/app", response_class=FileResponse, include_in_schema=False)
 def read_root():
-    """Root welcome endpoint."""
+    """Serves the full CareFlow Healthcare Web Application Dashboard."""
+    return FileResponse("static/index.html")
+
+@app.get("/api/status", tags=["⚡ Health & Status"])
+def read_api_status():
+    """System health check and operational status endpoint."""
     return {
         "application": settings.PROJECT_NAME,
         "status": "Running",
-        "api_v1_docs": "/docs",
-        "api_version": "1.0.0"
+        "health": "Healthy",
+        "version": "1.0.0",
+        "web_portal": "/",
+        "documentation": "/docs",
+        "openapi_schema": f"{settings.API_V1_STR}/openapi.json",
+        "active_modules_count": 23
     }
 
 app.include_router(patient_router, prefix=settings.API_V1_STR, tags=["👤 Patients"])
