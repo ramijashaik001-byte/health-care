@@ -8,10 +8,10 @@ from typing import Optional, List, Any
 from pydantic import BaseModel, Field, EmailStr, field_validator, ConfigDict
 
 class NutritionBase(BaseModel):
-    patient_id: Optional[int] = Field(..., description='The patient_id field of Nutrition')
-    plan_date: Optional[date] = Field(..., description='The plan_date field of Nutrition')
-    diet_type: Optional[str] = Field(..., description='The diet_type field of Nutrition')
-    calorie_target: Optional[int] = Field(..., description='The calorie_target field of Nutrition')
+    patient_id: Optional[int] = Field(None, description='The patient_id field of Nutrition')
+    plan_date: Optional[date] = Field(None, description='The plan_date field of Nutrition')
+    diet_type: Optional[str] = Field(None, description='The diet_type field of Nutrition')
+    calorie_target: Optional[int] = Field(None, description='The calorie_target field of Nutrition')
     meal_schedule: Optional[str] = Field(None, description='The meal_schedule field of Nutrition')
     restrictions: Optional[str] = Field(None, description='The restrictions field of Nutrition')
 
