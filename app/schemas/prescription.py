@@ -8,15 +8,15 @@ from typing import Optional, List, Any
 from pydantic import BaseModel, Field, EmailStr, field_validator, ConfigDict
 
 class PrescriptionBase(BaseModel):
-    patient_id: Optional[int] = Field(..., description='The patient_id field of Prescription')
-    doctor_id: Optional[int] = Field(..., description='The doctor_id field of Prescription')
-    medication_name: Optional[str] = Field(..., description='The medication_name field of Prescription')
-    dosage: Optional[str] = Field(..., description='The dosage field of Prescription')
-    frequency: Optional[str] = Field(..., description='The frequency field of Prescription')
-    duration: Optional[str] = Field(..., description='The duration field of Prescription')
+    patient_id: Optional[int] = Field(None, description='The patient_id field of Prescription')
+    doctor_id: Optional[int] = Field(None, description='The doctor_id field of Prescription')
+    medication_name: Optional[str] = Field(None, description='The medication_name field of Prescription')
+    dosage: Optional[str] = Field(None, description='The dosage field of Prescription')
+    frequency: Optional[str] = Field(None, description='The frequency field of Prescription')
+    duration: Optional[str] = Field(None, description='The duration field of Prescription')
     refills_allowed: Optional[int] = Field(None, description='The refills_allowed field of Prescription')
-    start_date: Optional[date] = Field(..., description='The start_date field of Prescription')
-    end_date: Optional[date] = Field(..., description='The end_date field of Prescription')
+    start_date: Optional[date] = Field(None, description='The start_date field of Prescription')
+    end_date: Optional[date] = Field(None, description='The end_date field of Prescription')
     is_active: Optional[bool] = Field(None, description='The is_active field of Prescription')
 
     @field_validator("medication_name")
