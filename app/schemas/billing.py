@@ -8,15 +8,15 @@ from typing import Optional, List, Any
 from pydantic import BaseModel, Field, EmailStr, field_validator, ConfigDict
 
 class BillingBase(BaseModel):
-    patient_id: Optional[int] = Field(..., description='The patient_id field of Billing')
-    invoice_number: Optional[str] = Field(..., description='The invoice_number field of Billing')
-    invoice_date: Optional[date] = Field(..., description='The invoice_date field of Billing')
-    total_amount: Optional[float] = Field(..., description='The total_amount field of Billing')
+    patient_id: Optional[int] = Field(None, description='The patient_id field of Billing')
+    invoice_number: Optional[str] = Field(None, description='The invoice_number field of Billing')
+    invoice_date: Optional[date] = Field(None, description='The invoice_date field of Billing')
+    total_amount: Optional[float] = Field(None, description='The total_amount field of Billing')
     discount_amount: Optional[float] = Field(None, description='The discount_amount field of Billing')
     tax_amount: Optional[float] = Field(None, description='The tax_amount field of Billing')
-    net_amount: Optional[float] = Field(..., description='The net_amount field of Billing')
+    net_amount: Optional[float] = Field(None, description='The net_amount field of Billing')
     amount_paid: Optional[float] = Field(None, description='The amount_paid field of Billing')
-    status: Optional[str] = Field(..., description='The status field of Billing')
+    status: Optional[str] = Field(None, description='The status field of Billing')
     payment_date: Optional[date] = Field(None, description='The payment_date field of Billing')
 
     @field_validator("invoice_number")
