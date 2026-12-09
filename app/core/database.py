@@ -6,8 +6,7 @@ We set up the SQLAlchemy engine, sessionmakers, and the Declarative Base class.
 import time
 from typing import Generator
 from sqlalchemy import create_engine, event
-from sqlalchemy.ext.declarative import declarative_base
-from sqlalchemy.orm import sessionmaker, Session
+from sqlalchemy.orm import declarative_base, sessionmaker, Session
 from app.core.config import settings
 
 # For SQLite, we need to allow multi-threaded access
