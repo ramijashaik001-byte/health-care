@@ -21,7 +21,7 @@ class EHRModel(Base):
     created_by_doctor_id = Column(Integer, ForeignKey('doctors.id'), nullable=False)
 
     # Database Relationships
-    patient = relationship('PatientModel')
+    patient = relationship('PatientModel', overlaps="ehrs")
 
     # Metadata fields
     created_at = Column(DateTime, default=datetime.datetime.utcnow, nullable=False)
