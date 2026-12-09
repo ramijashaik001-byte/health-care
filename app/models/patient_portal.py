@@ -12,8 +12,8 @@ class PatientPortalModel(Base):
     __tablename__ = "patient_portals"
 
     id = Column(Integer, primary_key=True, index=True)
-    patient_id = Column(Integer, ForeignKey('patients.id'), nullable=False, unique=True)
-    username = Column(String(150), nullable=False, unique=True)
+    patient_id = Column(Integer, ForeignKey('patients.id'), nullable=False)
+    username = Column(String(150), nullable=False)
     password_hash = Column(String(255), nullable=False)
     last_login = Column(DateTime, nullable=True)
     failed_login_attempts = Column(Integer, nullable=True, default=0)
