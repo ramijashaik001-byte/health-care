@@ -8,15 +8,15 @@ from typing import Optional, List, Any
 from pydantic import BaseModel, Field, EmailStr, field_validator, ConfigDict
 
 class InsuranceBase(BaseModel):
-    patient_id: Optional[int] = Field(..., description='The patient_id field of Insurance')
-    provider_name: Optional[str] = Field(..., description='The provider_name field of Insurance')
-    policy_number: Optional[str] = Field(..., description='The policy_number field of Insurance')
+    patient_id: Optional[int] = Field(None, description='The patient_id field of Insurance')
+    provider_name: Optional[str] = Field(None, description='The provider_name field of Insurance')
+    policy_number: Optional[str] = Field(None, description='The policy_number field of Insurance')
     group_number: Optional[str] = Field(None, description='The group_number field of Insurance')
     coverage_details: Optional[str] = Field(None, description='The coverage_details field of Insurance')
     copay_amount: Optional[float] = Field(None, description='The copay_amount field of Insurance')
     deductible_amount: Optional[float] = Field(None, description='The deductible_amount field of Insurance')
     is_valid: Optional[bool] = Field(None, description='The is_valid field of Insurance')
-    expiry_date: Optional[date] = Field(..., description='The expiry_date field of Insurance')
+    expiry_date: Optional[date] = Field(None, description='The expiry_date field of Insurance')
 
     @field_validator("provider_name")
     @classmethod
