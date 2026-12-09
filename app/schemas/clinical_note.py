@@ -8,12 +8,12 @@ from typing import Optional, List, Any
 from pydantic import BaseModel, Field, EmailStr, field_validator, ConfigDict
 
 class ClinicalNoteBase(BaseModel):
-    appointment_id: Optional[int] = Field(..., description='The appointment_id field of ClinicalNote')
-    doctor_id: Optional[int] = Field(..., description='The doctor_id field of ClinicalNote')
-    subjective: Optional[str] = Field(..., description='The subjective field of ClinicalNote')
-    objective: Optional[str] = Field(..., description='The objective field of ClinicalNote')
-    assessment: Optional[str] = Field(..., description='The assessment field of ClinicalNote')
-    plan: Optional[str] = Field(..., description='The plan field of ClinicalNote')
+    appointment_id: Optional[int] = Field(None, description='The appointment_id field of ClinicalNote')
+    doctor_id: Optional[int] = Field(None, description='The doctor_id field of ClinicalNote')
+    subjective: Optional[str] = Field(None, description='The subjective field of ClinicalNote')
+    objective: Optional[str] = Field(None, description='The objective field of ClinicalNote')
+    assessment: Optional[str] = Field(None, description='The assessment field of ClinicalNote')
+    plan: Optional[str] = Field(None, description='The plan field of ClinicalNote')
     is_finalized: Optional[bool] = Field(None, description='The is_finalized field of ClinicalNote')
 
     @field_validator("subjective")
