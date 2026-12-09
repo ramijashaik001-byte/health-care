@@ -8,13 +8,13 @@ from typing import Optional, List, Any
 from pydantic import BaseModel, Field, EmailStr, field_validator, ConfigDict
 
 class ProcedureBase(BaseModel):
-    patient_id: Optional[int] = Field(..., description='The patient_id field of Procedure')
-    doctor_id: Optional[int] = Field(..., description='The doctor_id field of Procedure')
-    procedure_name: Optional[str] = Field(..., description='The procedure_name field of Procedure')
-    scheduled_date: Optional[date] = Field(..., description='The scheduled_date field of Procedure')
+    patient_id: Optional[int] = Field(None, description='The patient_id field of Procedure')
+    doctor_id: Optional[int] = Field(None, description='The doctor_id field of Procedure')
+    procedure_name: Optional[str] = Field(None, description='The procedure_name field of Procedure')
+    scheduled_date: Optional[date] = Field(None, description='The scheduled_date field of Procedure')
     notes: Optional[str] = Field(None, description='The notes field of Procedure')
     outcome: Optional[str] = Field(None, description='The outcome field of Procedure')
-    cost: Optional[float] = Field(..., description='The cost field of Procedure')
+    cost: Optional[float] = Field(None, description='The cost field of Procedure')
 
     @field_validator("procedure_name")
     @classmethod
