@@ -48,6 +48,14 @@ class BillingRepository:
             return db_obj
         return None
 
+    def count_all(self) -> int:
+        """Return total number of BillingModel records."""
+        return self.db.query(BillingModel).count()
+
+    def exists(self, entity_id: int) -> bool:
+        """Check whether a BillingModel record exists for the given ID."""
+        return self.db.query(BillingModel.id).filter(BillingModel.id == entity_id).first() is not None
+
     def search_and_filter(
         self,
         search_term: Optional[str] = None,
