@@ -28,6 +28,16 @@ class BusinessRuleViolationError(CareFlowException):
     def __init__(self, message: str):
         super().__init__(message, status_code=409)
 
+class UnauthorizedError(CareFlowException):
+    """Exception raised when authentication credentials are missing or invalid."""
+    def __init__(self, message: str = "Authentication required"):
+        super().__init__(message, status_code=401)
+
+class ForbiddenError(CareFlowException):
+    """Exception raised when an authenticated user lacks required permissions."""
+    def __init__(self, message: str = "Insufficient permissions"):
+        super().__init__(message, status_code=403)
+
 def exception_handler(request: Request, exc: CareFlowException) -> JSONResponse:
     """Global FastAPI exception handler for custom app exceptions."""
     return JSONResponse(
