@@ -3,7 +3,7 @@
 FastAPI Router defining REST API endpoints for the Patient controller.
 Handles routing, dependencies injections, JWT authorization permissions, and HTTP status mappings.
 """
-from typing import List
+from typing import List, Optional
 from fastapi import APIRouter, Depends, Query, status
 from sqlalchemy.orm import Session
 from app.core.database import get_db
@@ -20,7 +20,7 @@ router = APIRouter(prefix="/patient", tags=["Patient"])
 
 @router.get("/", response_model=PatientListResponse, status_code=status.HTTP_200_OK)
 def list_patients(
-    search: str = Query(None, description="Global text search filtering keyword"),
+    search: Optional[str] = Query(None, description="Global text search filtering keyword"),
     limit: int = Query(20, ge=1, le=100, description="Paging page limit size"),
     offset: int = Query(0, ge=0, description="Paging pagination offset size"),
     sort_by: str = Query("id", description="Sort by database column name"),
@@ -44,7 +44,7 @@ def list_patients(
         offset=offset
     )
 
-@router.get("/{entity_id}", response_model=PatientResponse, status_code=status.HTTP_200_OK)
+@router.get("/{entity_id}", response_model=PatientResponse, status_code=status.HTTP_200_OK, responses={404: {"description": "Patient record not found"}})
 def get_patient_by_id(entity_id: int, db: Session = Depends(get_db)):
     """Fetch a single Patient record by unique ID."""
     service = PatientService(db)
@@ -56,13 +56,13 @@ def create_patient(obj_in: PatientCreate, db: Session = Depends(get_db)):
     service = PatientService(db)
     return service.create(obj_in)
 
-@router.put("/{entity_id}", response_model=PatientResponse, status_code=status.HTTP_200_OK)
+@router.put("/{entity_id}", response_model=PatientResponse, status_code=status.HTTP_200_OK, responses={404: {"description": "Patient record not found"}})
 def update_patient(entity_id: int, obj_in: PatientUpdate, db: Session = Depends(get_db)):
     """Update properties of an existing Patient record."""
     service = PatientService(db)
     return service.update(entity_id, obj_in)
 
-@router.delete("/{entity_id}", response_model=PatientResponse, status_code=status.HTTP_200_OK)
+@router.delete("/{entity_id}", response_model=PatientResponse, status_code=status.HTTP_200_OK, responses={404: {"description": "Patient record not found"}})
 def delete_patient(entity_id: int, db: Session = Depends(get_db)):
     """Remove a Patient record from system data storage."""
     service = PatientService(db)
