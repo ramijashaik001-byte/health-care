@@ -48,6 +48,14 @@ class ClinicalNoteRepository:
             return db_obj
         return None
 
+    def count_all(self) -> int:
+        """Return total number of ClinicalNoteModel records."""
+        return self.db.query(ClinicalNoteModel).count()
+
+    def exists(self, entity_id: int) -> bool:
+        """Check whether a ClinicalNoteModel record exists for the given ID."""
+        return self.db.query(ClinicalNoteModel.id).filter(ClinicalNoteModel.id == entity_id).first() is not None
+
     def search_and_filter(
         self,
         search_term: Optional[str] = None,
