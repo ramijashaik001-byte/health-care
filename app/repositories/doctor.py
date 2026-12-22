@@ -48,6 +48,14 @@ class DoctorRepository:
             return db_obj
         return None
 
+    def count_all(self) -> int:
+        """Return total number of DoctorModel records."""
+        return self.db.query(DoctorModel).count()
+
+    def exists(self, entity_id: int) -> bool:
+        """Check whether a DoctorModel record exists for the given ID."""
+        return self.db.query(DoctorModel.id).filter(DoctorModel.id == entity_id).first() is not None
+
     def search_and_filter(
         self,
         search_term: Optional[str] = None,
