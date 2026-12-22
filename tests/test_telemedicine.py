@@ -667,3 +667,18 @@ def test_endpoint_mock_diagnostic_test_24_telemedicine(service: TelemedicineServ
         "score": out
     }
     assert verification_dict["index"] == 24
+
+def test_list_telemedicine_endpoint(client: TestClient):
+    """Verifies GET list endpoint returns paginated payload."""
+    response = client.get("/api/v1/telemedicine/")
+    assert response.status_code == 200
+    payload = response.json()
+    assert "items" in payload
+    assert "total_count" in payload
+
+
+def test_get_telemedicine_not_found_endpoint(client: TestClient):
+    """Verifies GET by missing ID returns 404 with error detail."""
+    response = client.get("/api/v1/telemedicine/999999")
+    assert response.status_code == 404
+    assert "detail" in response.json()
