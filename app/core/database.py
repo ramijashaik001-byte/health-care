@@ -5,7 +5,7 @@ We set up the SQLAlchemy engine, sessionmakers, and the Declarative Base class.
 """
 import time
 from typing import Generator
-from sqlalchemy import create_engine, event
+from sqlalchemy import create_engine, event, text
 from sqlalchemy.orm import declarative_base, sessionmaker, Session
 from app.core.config import settings
 
@@ -43,5 +43,16 @@ def get_db() -> Generator[Session, None, None]:
     db = SessionLocal()
     try:
         yield db
+    finally:
+        db.close()
+
+def check_database_health() -> bool:
+    """Verify database connectivity by executing a lightweight SELECT 1 probe."""
+    db = SessionLocal()
+    try:
+        db.execute(text("SELECT 1"))
+        return True
+    except Exception:
+        return False
     finally:
         db.close()
