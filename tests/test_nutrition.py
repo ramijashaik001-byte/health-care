@@ -673,3 +673,18 @@ def test_endpoint_mock_diagnostic_test_24_nutrition(service: NutritionService):
         "score": out
     }
     assert verification_dict["index"] == 24
+
+def test_list_nutrition_endpoint(client: TestClient):
+    """Verifies GET list endpoint returns paginated payload."""
+    response = client.get("/api/v1/nutrition/")
+    assert response.status_code == 200
+    payload = response.json()
+    assert "items" in payload
+    assert "total_count" in payload
+
+
+def test_get_nutrition_not_found_endpoint(client: TestClient):
+    """Verifies GET by missing ID returns 404 with error detail."""
+    response = client.get("/api/v1/nutrition/999999")
+    assert response.status_code == 404
+    assert "detail" in response.json()
