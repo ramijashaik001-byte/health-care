@@ -3,7 +3,7 @@
 FastAPI Router defining REST API endpoints for the Prescription controller.
 Handles routing, dependencies injections, JWT authorization permissions, and HTTP status mappings.
 """
-from typing import List
+from typing import List, Optional
 from fastapi import APIRouter, Depends, Query, status
 from sqlalchemy.orm import Session
 from app.core.database import get_db
@@ -20,7 +20,7 @@ router = APIRouter(prefix="/prescription", tags=["Prescription"])
 
 @router.get("/", response_model=PrescriptionListResponse, status_code=status.HTTP_200_OK)
 def list_prescriptions(
-    search: str = Query(None, description="Global text search filtering keyword"),
+    search: Optional[str] = Query(None, description="Global text search filtering keyword"),
     limit: int = Query(20, ge=1, le=100, description="Paging page limit size"),
     offset: int = Query(0, ge=0, description="Paging pagination offset size"),
     sort_by: str = Query("id", description="Sort by database column name"),
@@ -44,7 +44,7 @@ def list_prescriptions(
         offset=offset
     )
 
-@router.get("/{entity_id}", response_model=PrescriptionResponse, status_code=status.HTTP_200_OK)
+@router.get("/{entity_id}", response_model=PrescriptionResponse, status_code=status.HTTP_200_OK, responses={404: {"description": "Prescription record not found"}})
 def get_prescription_by_id(entity_id: int, db: Session = Depends(get_db)):
     """Fetch a single Prescription record by unique ID."""
     service = PrescriptionService(db)
@@ -56,13 +56,13 @@ def create_prescription(obj_in: PrescriptionCreate, db: Session = Depends(get_db
     service = PrescriptionService(db)
     return service.create(obj_in)
 
-@router.put("/{entity_id}", response_model=PrescriptionResponse, status_code=status.HTTP_200_OK)
+@router.put("/{entity_id}", response_model=PrescriptionResponse, status_code=status.HTTP_200_OK, responses={404: {"description": "Prescription record not found"}})
 def update_prescription(entity_id: int, obj_in: PrescriptionUpdate, db: Session = Depends(get_db)):
     """Update properties of an existing Prescription record."""
     service = PrescriptionService(db)
     return service.update(entity_id, obj_in)
 
-@router.delete("/{entity_id}", response_model=PrescriptionResponse, status_code=status.HTTP_200_OK)
+@router.delete("/{entity_id}", response_model=PrescriptionResponse, status_code=status.HTTP_200_OK, responses={404: {"description": "Prescription record not found"}})
 def delete_prescription(entity_id: int, db: Session = Depends(get_db)):
     """Remove a Prescription record from system data storage."""
     service = PrescriptionService(db)
