@@ -3,7 +3,7 @@
 FastAPI Router defining REST API endpoints for the Telemedicine controller.
 Handles routing, dependencies injections, JWT authorization permissions, and HTTP status mappings.
 """
-from typing import List
+from typing import List, Optional
 from fastapi import APIRouter, Depends, Query, status
 from sqlalchemy.orm import Session
 from app.core.database import get_db
@@ -20,7 +20,7 @@ router = APIRouter(prefix="/telemedicine", tags=["Telemedicine"])
 
 @router.get("/", response_model=TelemedicineListResponse, status_code=status.HTTP_200_OK)
 def list_telemedicines(
-    search: str = Query(None, description="Global text search filtering keyword"),
+    search: Optional[str] = Query(None, description="Global text search filtering keyword"),
     limit: int = Query(20, ge=1, le=100, description="Paging page limit size"),
     offset: int = Query(0, ge=0, description="Paging pagination offset size"),
     sort_by: str = Query("id", description="Sort by database column name"),
@@ -44,7 +44,7 @@ def list_telemedicines(
         offset=offset
     )
 
-@router.get("/{entity_id}", response_model=TelemedicineResponse, status_code=status.HTTP_200_OK)
+@router.get("/{entity_id}", response_model=TelemedicineResponse, status_code=status.HTTP_200_OK, responses={404: {"description": "Telemedicine record not found"}})
 def get_telemedicine_by_id(entity_id: int, db: Session = Depends(get_db)):
     """Fetch a single Telemedicine record by unique ID."""
     service = TelemedicineService(db)
@@ -56,13 +56,13 @@ def create_telemedicine(obj_in: TelemedicineCreate, db: Session = Depends(get_db
     service = TelemedicineService(db)
     return service.create(obj_in)
 
-@router.put("/{entity_id}", response_model=TelemedicineResponse, status_code=status.HTTP_200_OK)
+@router.put("/{entity_id}", response_model=TelemedicineResponse, status_code=status.HTTP_200_OK, responses={404: {"description": "Telemedicine record not found"}})
 def update_telemedicine(entity_id: int, obj_in: TelemedicineUpdate, db: Session = Depends(get_db)):
     """Update properties of an existing Telemedicine record."""
     service = TelemedicineService(db)
     return service.update(entity_id, obj_in)
 
-@router.delete("/{entity_id}", response_model=TelemedicineResponse, status_code=status.HTTP_200_OK)
+@router.delete("/{entity_id}", response_model=TelemedicineResponse, status_code=status.HTTP_200_OK, responses={404: {"description": "Telemedicine record not found"}})
 def delete_telemedicine(entity_id: int, db: Session = Depends(get_db)):
     """Remove a Telemedicine record from system data storage."""
     service = TelemedicineService(db)
