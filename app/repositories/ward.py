@@ -48,6 +48,14 @@ class WardRepository:
             return db_obj
         return None
 
+    def count_all(self) -> int:
+        """Return total number of WardModel records."""
+        return self.db.query(WardModel).count()
+
+    def exists(self, entity_id: int) -> bool:
+        """Check whether a WardModel record exists for the given ID."""
+        return self.db.query(WardModel.id).filter(WardModel.id == entity_id).first() is not None
+
     def search_and_filter(
         self,
         search_term: Optional[str] = None,
