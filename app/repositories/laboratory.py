@@ -48,6 +48,14 @@ class LaboratoryRepository:
             return db_obj
         return None
 
+    def count_all(self) -> int:
+        """Return total number of LaboratoryModel records."""
+        return self.db.query(LaboratoryModel).count()
+
+    def exists(self, entity_id: int) -> bool:
+        """Check whether a LaboratoryModel record exists for the given ID."""
+        return self.db.query(LaboratoryModel.id).filter(LaboratoryModel.id == entity_id).first() is not None
+
     def search_and_filter(
         self,
         search_term: Optional[str] = None,
