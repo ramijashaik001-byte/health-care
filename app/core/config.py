@@ -22,6 +22,8 @@ class Settings(BaseSettings):
     MAX_DB_POOL_SIZE: int = 20
     DB_TIMEOUT_SECONDS: int = 30
     LOG_LEVEL: str = "INFO"
+    ENVIRONMENT: str = os.getenv("ENVIRONMENT", "development")
+    API_VERSION: str = "1.0.0"
     
     model_config = SettingsConfigDict(case_sensitive=True, extra="ignore")
 
