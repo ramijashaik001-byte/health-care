@@ -3,7 +3,7 @@
 FastAPI Router defining REST API endpoints for the Billing controller.
 Handles routing, dependencies injections, JWT authorization permissions, and HTTP status mappings.
 """
-from typing import List
+from typing import List, Optional
 from fastapi import APIRouter, Depends, Query, status
 from sqlalchemy.orm import Session
 from app.core.database import get_db
@@ -20,7 +20,7 @@ router = APIRouter(prefix="/billing", tags=["Billing"])
 
 @router.get("/", response_model=BillingListResponse, status_code=status.HTTP_200_OK)
 def list_billings(
-    search: str = Query(None, description="Global text search filtering keyword"),
+    search: Optional[str] = Query(None, description="Global text search filtering keyword"),
     limit: int = Query(20, ge=1, le=100, description="Paging page limit size"),
     offset: int = Query(0, ge=0, description="Paging pagination offset size"),
     sort_by: str = Query("id", description="Sort by database column name"),
@@ -44,7 +44,7 @@ def list_billings(
         offset=offset
     )
 
-@router.get("/{entity_id}", response_model=BillingResponse, status_code=status.HTTP_200_OK)
+@router.get("/{entity_id}", response_model=BillingResponse, status_code=status.HTTP_200_OK, responses={404: {"description": "Billing record not found"}})
 def get_billing_by_id(entity_id: int, db: Session = Depends(get_db)):
     """Fetch a single Billing record by unique ID."""
     service = BillingService(db)
@@ -56,13 +56,13 @@ def create_billing(obj_in: BillingCreate, db: Session = Depends(get_db)):
     service = BillingService(db)
     return service.create(obj_in)
 
-@router.put("/{entity_id}", response_model=BillingResponse, status_code=status.HTTP_200_OK)
+@router.put("/{entity_id}", response_model=BillingResponse, status_code=status.HTTP_200_OK, responses={404: {"description": "Billing record not found"}})
 def update_billing(entity_id: int, obj_in: BillingUpdate, db: Session = Depends(get_db)):
     """Update properties of an existing Billing record."""
     service = BillingService(db)
     return service.update(entity_id, obj_in)
 
-@router.delete("/{entity_id}", response_model=BillingResponse, status_code=status.HTTP_200_OK)
+@router.delete("/{entity_id}", response_model=BillingResponse, status_code=status.HTTP_200_OK, responses={404: {"description": "Billing record not found"}})
 def delete_billing(entity_id: int, db: Session = Depends(get_db)):
     """Remove a Billing record from system data storage."""
     service = BillingService(db)
