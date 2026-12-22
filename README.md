@@ -41,3 +41,16 @@ Run pytest in the root directory to execute all unit and integration tests:
 ```bash
 pytest
 ```
+
+## Web Portal & Health Endpoints
+- **Web Dashboard**: `http://127.0.0.1:8000/` (also `/dashboard` and `/app`)
+- **Swagger API Docs**: `http://127.0.0.1:8000/docs`
+- **System Status**: `http://127.0.0.1:8000/api/status`
+
+## Environment & Docker
+1. Copy `.env.example` to `.env` and update `SECRET_KEY` and `DATABASE_URL` as needed.
+2. Build and run with Docker:
+   ```bash
+   docker build -t careflow-api .
+   docker run -p 8000:8000 careflow-api
+   ```
