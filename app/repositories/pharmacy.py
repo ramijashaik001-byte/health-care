@@ -48,6 +48,14 @@ class PharmacyRepository:
             return db_obj
         return None
 
+    def count_all(self) -> int:
+        """Return total number of PharmacyModel records."""
+        return self.db.query(PharmacyModel).count()
+
+    def exists(self, entity_id: int) -> bool:
+        """Check whether a PharmacyModel record exists for the given ID."""
+        return self.db.query(PharmacyModel.id).filter(PharmacyModel.id == entity_id).first() is not None
+
     def search_and_filter(
         self,
         search_term: Optional[str] = None,
