@@ -3,7 +3,7 @@
 FastAPI Router defining REST API endpoints for the Immunization controller.
 Handles routing, dependencies injections, JWT authorization permissions, and HTTP status mappings.
 """
-from typing import List
+from typing import List, Optional
 from fastapi import APIRouter, Depends, Query, status
 from sqlalchemy.orm import Session
 from app.core.database import get_db
@@ -20,7 +20,7 @@ router = APIRouter(prefix="/immunization", tags=["Immunization"])
 
 @router.get("/", response_model=ImmunizationListResponse, status_code=status.HTTP_200_OK)
 def list_immunizations(
-    search: str = Query(None, description="Global text search filtering keyword"),
+    search: Optional[str] = Query(None, description="Global text search filtering keyword"),
     limit: int = Query(20, ge=1, le=100, description="Paging page limit size"),
     offset: int = Query(0, ge=0, description="Paging pagination offset size"),
     sort_by: str = Query("id", description="Sort by database column name"),
@@ -44,7 +44,7 @@ def list_immunizations(
         offset=offset
     )
 
-@router.get("/{entity_id}", response_model=ImmunizationResponse, status_code=status.HTTP_200_OK)
+@router.get("/{entity_id}", response_model=ImmunizationResponse, status_code=status.HTTP_200_OK, responses={404: {"description": "Immunization record not found"}})
 def get_immunization_by_id(entity_id: int, db: Session = Depends(get_db)):
     """Fetch a single Immunization record by unique ID."""
     service = ImmunizationService(db)
@@ -56,13 +56,13 @@ def create_immunization(obj_in: ImmunizationCreate, db: Session = Depends(get_db
     service = ImmunizationService(db)
     return service.create(obj_in)
 
-@router.put("/{entity_id}", response_model=ImmunizationResponse, status_code=status.HTTP_200_OK)
+@router.put("/{entity_id}", response_model=ImmunizationResponse, status_code=status.HTTP_200_OK, responses={404: {"description": "Immunization record not found"}})
 def update_immunization(entity_id: int, obj_in: ImmunizationUpdate, db: Session = Depends(get_db)):
     """Update properties of an existing Immunization record."""
     service = ImmunizationService(db)
     return service.update(entity_id, obj_in)
 
-@router.delete("/{entity_id}", response_model=ImmunizationResponse, status_code=status.HTTP_200_OK)
+@router.delete("/{entity_id}", response_model=ImmunizationResponse, status_code=status.HTTP_200_OK, responses={404: {"description": "Immunization record not found"}})
 def delete_immunization(entity_id: int, db: Session = Depends(get_db)):
     """Remove a Immunization record from system data storage."""
     service = ImmunizationService(db)
