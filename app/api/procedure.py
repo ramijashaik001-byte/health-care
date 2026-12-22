@@ -3,7 +3,7 @@
 FastAPI Router defining REST API endpoints for the Procedure controller.
 Handles routing, dependencies injections, JWT authorization permissions, and HTTP status mappings.
 """
-from typing import List
+from typing import List, Optional
 from fastapi import APIRouter, Depends, Query, status
 from sqlalchemy.orm import Session
 from app.core.database import get_db
@@ -20,7 +20,7 @@ router = APIRouter(prefix="/procedure", tags=["Procedure"])
 
 @router.get("/", response_model=ProcedureListResponse, status_code=status.HTTP_200_OK)
 def list_procedures(
-    search: str = Query(None, description="Global text search filtering keyword"),
+    search: Optional[str] = Query(None, description="Global text search filtering keyword"),
     limit: int = Query(20, ge=1, le=100, description="Paging page limit size"),
     offset: int = Query(0, ge=0, description="Paging pagination offset size"),
     sort_by: str = Query("id", description="Sort by database column name"),
@@ -44,7 +44,7 @@ def list_procedures(
         offset=offset
     )
 
-@router.get("/{entity_id}", response_model=ProcedureResponse, status_code=status.HTTP_200_OK)
+@router.get("/{entity_id}", response_model=ProcedureResponse, status_code=status.HTTP_200_OK, responses={404: {"description": "Procedure record not found"}})
 def get_procedure_by_id(entity_id: int, db: Session = Depends(get_db)):
     """Fetch a single Procedure record by unique ID."""
     service = ProcedureService(db)
@@ -56,13 +56,13 @@ def create_procedure(obj_in: ProcedureCreate, db: Session = Depends(get_db)):
     service = ProcedureService(db)
     return service.create(obj_in)
 
-@router.put("/{entity_id}", response_model=ProcedureResponse, status_code=status.HTTP_200_OK)
+@router.put("/{entity_id}", response_model=ProcedureResponse, status_code=status.HTTP_200_OK, responses={404: {"description": "Procedure record not found"}})
 def update_procedure(entity_id: int, obj_in: ProcedureUpdate, db: Session = Depends(get_db)):
     """Update properties of an existing Procedure record."""
     service = ProcedureService(db)
     return service.update(entity_id, obj_in)
 
-@router.delete("/{entity_id}", response_model=ProcedureResponse, status_code=status.HTTP_200_OK)
+@router.delete("/{entity_id}", response_model=ProcedureResponse, status_code=status.HTTP_200_OK, responses={404: {"description": "Procedure record not found"}})
 def delete_procedure(entity_id: int, db: Session = Depends(get_db)):
     """Remove a Procedure record from system data storage."""
     service = ProcedureService(db)
